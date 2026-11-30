@@ -1857,6 +1857,16 @@ const enrichment: Record<string, Partial<Product>> = {
 
 // Slugs with a compressed logo in /public/logos (see scripts; initials otherwise).
 const LOGO_SLUGS = new Set([
+  // Week of Nov 30 – Dec 6, 2026 discovery picks (52)
+  "copilot-money", "nebius-ai-cloud", "volcano", "gptqmodel", "executorch", "drivenets-network-cloud-ai",
+  "hammerspace", "prime-intellect", "portkey", "augment-code", "confident-ai", "fireworks-ai",
+  "latitude", "fal-ai", "hiddenlayer", "dashworks", "mastra", "zep",
+  "descope-agentic-identity-hub", "zenity", "stripe-agentic-commerce-suite", "gumloop", "stagehand", "crewai",
+  "manus", "sierra", "gradient-labs", "creatify", "higgsfield-ai", "otterly-ai",
+  "ivo", "metaview", "prophet-security", "schoolai", "wanderlog", "deepseek-v4",
+  "ibm-granite-4-0", "qwen3-vl", "flux-3-black-forest-labs", "cartesia-sonic", "qdrant", "tonic-ai",
+  "hippocratic-ai-polaris", "physical-intelligence", "wayve", "altana", "daydream", "rechat",
+  "convai", "insilico-medicine", "sylvera", "lila-sciences",
   // Week of Nov 30 – Dec 6, 2026 switched-in winners
   "vllm", "abridge", "intuit-quickbooks", "pytorch-fsdp2", "nvidia-vera-rubin",
   "surge-ai", "cursor", "siemens-industrial-ai", "google-veo", "voyage-ai",
@@ -1999,7 +2009,769 @@ const previewProducts: Product[] = [
   preview({ slug: "futurehouse", name: "FutureHouse", categorySlug: "ai-scientific-research", officialUrl: "https://www.futurehouse.org", tagline: "AI scientist", shortDescription: "AI agents for scientific discovery.", overview: "FutureHouse builds AI agents for scientific research, aiming to automate parts of the discovery process across the life sciences and beyond.", alternatives: ["Lila Sciences", "Google AI Co-Scientist", "Anthropic Claude Science"], source: { title: "FutureHouse", url: "https://www.futurehouse.org" } }),
 ];
 
-export const products: Product[] = [...baseProducts, ...previewProducts].map((p) => ({
+// ── Current weekly edition picks (week of Nov 30 – Dec 6, 2026) ──────────────
+// Discovery model: each week features tools NOT shown in any previous edition.
+// A weekly pick OVERRIDES the base/preview entry for its category; the displaced
+// incumbent keeps its /tools page via the archived edition snapshot (archiveProducts).
+interface WeeklyPickSpec {
+  slug: string;
+  name: string;
+  categorySlug: string;
+  officialUrl: string;
+  oneLiner: string; // short tagline (also used as shortDescription)
+  overview: string; // 1–2 sentence factual profile
+  rationale: string; // why it is this week's standout
+  pricing?: string; // public pricing; omit when not publicly confirmed
+  alternatives?: string[];
+  sources: { title: string; url: string }[];
+}
+
+function weeklyPick(s: WeeklyPickSpec): Product {
+  const categoryName = categories.find((c) => c.slug === s.categorySlug)?.name ?? "its category";
+  return {
+    slug: s.slug,
+    name: s.name,
+    categorySlug: s.categorySlug,
+    officialUrl: s.officialUrl,
+    tagline: s.oneLiner,
+    shortDescription: s.oneLiner,
+    overview: s.overview,
+    problemSolved: "",
+    howItWorks: "",
+    features: [],
+    useCases: [],
+    targetAudience: [],
+    pricing: s.pricing ?? pricingTBD,
+    integrations: [],
+    alternatives: s.alternatives ?? [],
+    selectionRationale: s.rationale,
+    sources: s.sources.map((x) => ({ title: x.title, url: x.url, type: "research" })),
+    lastVerified: "November 30, 2026",
+    verification: "verified",
+    whyItMatters: s.rationale,
+    productType: `${categoryName} tool`,
+    productStatus: "Featured this week",
+  };
+}
+
+const weeklyRepicks: WeeklyPickSpec[] = [
+  {
+    slug: "copilot-money",
+    name: "Copilot Money",
+    categorySlug: "ai-personal-finance",
+    officialUrl: "https://copilot.money",
+    oneLiner: "AI money assistant that tidies and acts on finances",
+    overview: "The most AI-native consumer budgeting app, unifying spending, saving and investing with an agentic Money Assistant (launched to all users Oct 27, 2026) that flags issues, answers questions about your full financial picture and takes actions with approval.",
+    rationale: "The most AI-native consumer budgeting app, unifying spending, saving and investing with an agentic Money Assistant (launched to all users Oct 27, 2026) that flags issues, answers questions about your full financial picture and takes actions with approval.",
+    pricing: "$109/year (promo; normally $119) or ~$9/mo billed annually; one-month free trial.",
+    sources: [
+      { title: "Copilot Money gets AI-powered Money Assistant (9to5Mac)", url: "https://9to5mac.com/2026/10/27/copilot-money-gets-even-better-with-new-ai-powered-money-assistant/" },
+      { title: "The 6 Best AI Budgeting Apps in 2026", url: "https://www.rocketmoney.com/learn/personal-finance/best-ai-budgeting-apps" },
+    ],
+  },
+  {
+    slug: "nebius-ai-cloud",
+    name: "Nebius AI Cloud",
+    categorySlug: "ai-cloud-platforms",
+    officialUrl: "https://nebius.com",
+    oneLiner: "Full-stack GPU cloud for AI training and inference",
+    overview: "A publicly traded, vertically integrated AI cloud running large NVIDIA GPU fleets across European and US data centers, widely cited in 2026 as the cleanest large neocloud bet with published GPU pricing and managed training/inference services.",
+    rationale: "A publicly traded, vertically integrated AI cloud running large NVIDIA GPU fleets across European and US data centers, widely cited in 2026 as the cleanest large neocloud bet with published GPU pricing and managed training/inference services.",
+    pricing: "Public on-demand & reserved GPU pricing (H100/H200/B200 per GPU-hour).",
+    sources: [
+      { title: "Best GPU Neoclouds 2026", url: "https://www.marktechpost.com/2026/08/23/best-gpu-neoclouds-2026/" },
+      { title: "Neocloud Providers 2026 compared", url: "https://metrocoloadvisory.com/neocloud/" },
+    ],
+  },
+  {
+    slug: "volcano",
+    name: "Volcano",
+    categorySlug: "ai-gpu-orchestration-scheduling",
+    officialUrl: "https://volcano.sh",
+    oneLiner: "CNCF batch scheduler for Kubernetes AI workloads",
+    overview: "A CNCF project bringing gang/batch scheduling, fair-share queues, vGPU sharing and dynamic MIG partitioning to Kubernetes; mature, fully open-source and distinct from NVIDIA's Run:ai/KAI lineage.",
+    rationale: "A CNCF project bringing gang/batch scheduling, fair-share queues, vGPU sharing and dynamic MIG partitioning to Kubernetes; mature, fully open-source and distinct from NVIDIA's Run:ai/KAI lineage.",
+    pricing: "Open source (Apache-2.0), free.",
+    sources: [
+      { title: "Kueue vs Volcano vs KAI Scheduler (2026)", url: "https://kubernetes.ae/kueue-vs-volcano-vs-kai-scheduler/" },
+      { title: "Best Kubernetes GPU Stack", url: "https://markaicode.com/best/best-kubernetes-gpu-stack/" },
+    ],
+  },
+  {
+    slug: "gptqmodel",
+    name: "GPTQModel",
+    categorySlug: "ai-model-compression-quantization",
+    officialUrl: "https://github.com/ModelCloud/GPTQModel",
+    oneLiner: "LLM quantization toolkit with broad hardware acceleration",
+    overview: "An actively developed open-source quantization toolkit supporting GPTQ/AWQ and GGUF export with hardware acceleration across NVIDIA, AMD, Intel and Apple, integrating with Hugging Face, vLLM and SGLang; the recommended 2026 successor to deprecated AutoGPTQ.",
+    rationale: "An actively developed open-source quantization toolkit supporting GPTQ/AWQ and GGUF export with hardware acceleration across NVIDIA, AMD, Intel and Apple, integrating with Hugging Face, vLLM and SGLang; the recommended 2026 successor to deprecated AutoGPTQ.",
+    pricing: "Open source (Apache-2.0), free.",
+    sources: [
+      { title: "ModelCloud/GPTQModel (GitHub)", url: "https://github.com/modelcloud/gptqmodel" },
+      { title: "LLM Quantization Guide 2026", url: "https://fungies.io/llm-quantization-gguf-awq-gptq-guide-2026/" },
+    ],
+  },
+  {
+    slug: "executorch",
+    name: "ExecuTorch",
+    categorySlug: "ai-edge-computing",
+    officialUrl: "https://pytorch.org/executorch",
+    oneLiner: "PyTorch on-device inference runtime for edge devices",
+    overview: "PyTorch's cross-platform on-device inference runtime for mobile, microcontrollers and PCs, with a ~50KB base footprint and broad backend support; reached 1.0 GA and is a 2026 anchor for production edge deployment.",
+    rationale: "PyTorch's cross-platform on-device inference runtime for mobile, microcontrollers and PCs, with a ~50KB base footprint and broad backend support; reached 1.0 GA and is a 2026 anchor for production edge deployment.",
+    pricing: "Open source (BSD-style), free.",
+    sources: [
+      { title: "Edge AI Agent Deployment: 2026", url: "https://micheallanham.substack.com/p/edge-ai-agent-deployment-the-2026" },
+      { title: "On-Device and Edge Deployment guide", url: "https://github.com/ombharatiya/ai-system-design-guide/blob/main/04-inference-optimization/09-on-device-and-edge-deployment.md" },
+    ],
+  },
+  {
+    slug: "drivenets-network-cloud-ai",
+    name: "DriveNets Network Cloud-AI",
+    categorySlug: "ai-networking-data-transfer",
+    officialUrl: "https://drivenets.com",
+    oneLiner: "Ethernet-based network fabric for GPU clusters",
+    overview: "A scheduled Ethernet fabric and network OS running on white-box hardware, purpose-built to connect large GPU clusters with RDMA/RoCE for AI training traffic; an established, software-driven alternative to InfiniBand-adjacent incumbents.",
+    rationale: "A scheduled Ethernet fabric and network OS running on white-box hardware, purpose-built to connect large GPU clusters with RDMA/RoCE for AI training traffic; an established, software-driven alternative to InfiniBand-adjacent incumbents.",
+    sources: [
+      { title: "DriveNets (Wikipedia)", url: "https://en.wikipedia.org/wiki/DriveNets" },
+      { title: "High-Speed AI Network Fabrics", url: "https://www.frankx.ai/research/high-speed-ai-fabrics-networking" },
+    ],
+  },
+  {
+    slug: "hammerspace",
+    name: "Hammerspace",
+    categorySlug: "ai-storage-infrastructure",
+    officialUrl: "https://hammerspace.com",
+    oneLiner: "Parallel NFS data platform for GPU-scale AI",
+    overview: "A standards-based (pNFS) parallel file system with a massively parallel metadata architecture, proven at Meta across two 24,576-GPU H100 clusters, and in Nov 2026 topped DDN, Dell, IBM and WEKA on the IO500 10-node Research list.",
+    rationale: "A standards-based (pNFS) parallel file system with a massively parallel metadata architecture, proven at Meta across two 24,576-GPU H100 clusters, and in Nov 2026 topped DDN, Dell, IBM and WEKA on the IO500 10-node Research list.",
+    sources: [
+      { title: "Hammerspace tops IO500 10-node Research List", url: "https://www.blocksandfiles.com/ai-ml/2026/11/24/hammerspace-outpaces-dell-ddn-ibm-and-weka-on-io500-10-node-research-list/5311907" },
+      { title: "Hammerspace AI workloads storage", url: "https://hammerspace.com/ai-workloads-storage-architecture-performance-patterns-for-training-inference-and-llms/" },
+    ],
+  },
+  {
+    slug: "prime-intellect",
+    name: "Prime Intellect",
+    categorySlug: "ai-compute-marketplaces",
+    officialUrl: "https://www.primeintellect.ai",
+    oneLiner: "Decentralized marketplace aggregating GPUs for AI training",
+    overview: "A compute marketplace aggregating H100/A100 capacity from data centers globally and coordinating large-scale distributed training via its PRIME protocol; well known for powering collaborative open-weight model runs, with published pricing.",
+    rationale: "A compute marketplace aggregating H100/A100 capacity from data centers globally and coordinating large-scale distributed training via its PRIME protocol; well known for powering collaborative open-weight model runs, with published pricing.",
+    pricing: "Public on-demand & spot per-GPU-hour pricing (H100 spot from ~$1.73/hr per aggregators).",
+    sources: [
+      { title: "Prime Intellect GPU Pricing 2026", url: "https://computecomparison.com/provider/prime-intellect" },
+      { title: "GPU Marketplaces in 2026", url: "https://www.spheron.network/blog/top-gpu-rental/" },
+    ],
+  },
+  {
+    slug: "portkey",
+    name: "Portkey",
+    categorySlug: "ai-developer-apis-sdks",
+    officialUrl: "https://portkey.ai",
+    oneLiner: "AI gateway with routing, observability and governance",
+    overview: "Unifies a fast MIT-licensed LLM gateway with observability, prompt management, guardrails and governance across 250+ models; production-proven, self-hostable, and in 2026 acquired by Palo Alto Networks to anchor its Prisma AIRS AI gateway.",
+    rationale: "Unifies a fast MIT-licensed LLM gateway with observability, prompt management, guardrails and governance across 250+ models; production-proven, self-hostable, and in 2026 acquired by Palo Alto Networks to anchor its Prisma AIRS AI gateway.",
+    pricing: "Free Developer tier (10k logs/mo); Production $49/mo; Enterprise custom; open-source gateway (MIT) free to self-host.",
+    sources: [
+      { title: "Best LLM Gateways in 2026", url: "https://www.mintive.com/blog/best-llm-gateways" },
+      { title: "Portkey Pricing 2026", url: "https://aitoolpick.org/blog/portkey-pricing-2026/" },
+    ],
+  },
+  {
+    slug: "augment-code",
+    name: "Augment Code",
+    categorySlug: "ai-code-generation",
+    officialUrl: "https://www.augmentcode.com",
+    oneLiner: "Enterprise coding agent with large-codebase context engine",
+    overview: "An agent-first AI coding platform built around a context engine that reasons over very large real-world codebases, with autonomous agents plus a CLI aimed at professional and enterprise engineering teams.",
+    rationale: "An agent-first AI coding platform built around a context engine that reasons over very large real-world codebases, with autonomous agents plus a CLI aimed at professional and enterprise engineering teams.",
+    pricing: "Standard $20/mo and Business $100/mo flat (up to 50 seats); Enterprise custom.",
+    sources: [
+      { title: "Augment Code Pricing 2026", url: "https://checkthat.ai/brands/augment-code/pricing" },
+      { title: "Augment Code Review 2026", url: "https://baeseokjae.github.io/posts/augment-code-review-2026/" },
+    ],
+  },
+  {
+    slug: "confident-ai",
+    name: "Confident AI",
+    categorySlug: "ai-testing-qa",
+    officialUrl: "https://www.confident-ai.com",
+    oneLiner: "Eval-first LLM testing platform atop DeepEval",
+    overview: "The managed cloud built by the creators of the open-source DeepEval framework, offering Pytest-style LLM testing with 50+ research-backed metrics plus CI and production evaluation.",
+    rationale: "The managed cloud built by the creators of the open-source DeepEval framework, offering Pytest-style LLM testing with 50+ research-backed metrics plus CI and production evaluation.",
+    pricing: "DeepEval open-source free; Confident AI free tier; Starter ~$200/mo; Team ~$2,000/mo; Enterprise custom.",
+    sources: [
+      { title: "Confident AI Review 2026", url: "https://techsy.io/en/blog/confident-ai-review" },
+      { title: "DeepEval (Confident AI) Pricing 2026", url: "https://costbench.com/software/ai-evaluation/deepeval/" },
+    ],
+  },
+  {
+    slug: "fireworks-ai",
+    name: "Fireworks AI",
+    categorySlug: "ai-model-fine-tuning",
+    officialUrl: "https://fireworks.ai",
+    oneLiner: "Fast fine-tuning and serving for open models",
+    overview: "Offers per-token LoRA and full-parameter fine-tuning (SFT/DPO) plus high-speed serverless and dedicated-GPU serving for open-weight models, with transparent pricing and multi-adapter serving.",
+    rationale: "Offers per-token LoRA and full-parameter fine-tuning (SFT/DPO) plus high-speed serverless and dedicated-GPU serving for open-weight models, with transparent pricing and multi-adapter serving.",
+    pricing: "Usage-based: LoRA SFT from $0.50/1M training tokens; dedicated H100/H200 $8.00/hr; serverless per-token.",
+    sources: [
+      { title: "Fireworks AI Pricing 2026", url: "https://www.spheron.network/blog/fireworks-ai-pricing-2026-inference-api/" },
+      { title: "Fireworks AI pricing 2026 tiers", url: "https://continuumcode.ai/guides/fireworks-ai-pricing/" },
+    ],
+  },
+  {
+    slug: "latitude",
+    name: "Latitude",
+    categorySlug: "ai-prompt-engineering-management",
+    officialUrl: "https://latitude.so",
+    oneLiner: "Open-source prompt engineering, versioning and evaluation",
+    overview: "An MIT-licensed platform for creating, versioning, testing and deploying prompts for LLM apps and agents, with a hosted cloud and self-hostable option — a lock-in-free alternative to proprietary prompt tools.",
+    rationale: "An MIT-licensed platform for creating, versioning, testing and deploying prompts for LLM apps and agents, with a hosted cloud and self-hostable option — a lock-in-free alternative to proprietary prompt tools.",
+    pricing: "Open-source (MIT) free to self-host; cloud free tier; Pro from $99/mo; Enterprise custom.",
+    sources: [
+      { title: "Latitude Review (2026)", url: "https://llmtools.cc/tool/latitude/" },
+      { title: "Best Prompt Engineering Tools 2026", url: "https://sureprompts.com/blog/best-prompt-engineering-tools-2026" },
+    ],
+  },
+  {
+    slug: "fal-ai",
+    name: "fal.ai",
+    categorySlug: "ai-deployment-hosting",
+    officialUrl: "https://fal.ai",
+    oneLiner: "Fast pay-per-use generative media model hosting",
+    overview: "Hosts image, video and audio models behind a low-latency API and rents serverless GPUs, billing purely pay-per-use; its generative-media focus and per-output billing make it a strong alternative for deploying diffusion and media models.",
+    rationale: "Hosts image, video and audio models behind a low-latency API and rents serverless GPUs, billing purely pay-per-use; its generative-media focus and per-output billing make it a strong alternative for deploying diffusion and media models.",
+    pricing: "Pay-per-use (e.g. FLUX ~$0.025/image); serverless GPUs ~$0.99/hr (A100)–$1.89/hr (H100); only successful outputs billed.",
+    sources: [
+      { title: "Fal AI Pricing 2026", url: "https://www.activepieces.com/blog/fal-ai-pricing-in-2026-is-pay-per-use-not-a-subscription" },
+      { title: "fal AI Pricing 2026", url: "https://costbench.com/software/ai-ml-platforms/fal/" },
+    ],
+  },
+  {
+    slug: "hiddenlayer",
+    name: "HiddenLayer",
+    categorySlug: "ai-security-guardrails",
+    officialUrl: "https://hiddenlayer.com",
+    oneLiner: "Runtime AI security and guardrails for models",
+    overview: "Secures models, GenAI apps and agents across their lifecycle with model-supply-chain scanning, attack simulation and agentless runtime detection and response; model-agnostic runtime protection backed by a Sept 2026 $100M Series B.",
+    rationale: "Secures models, GenAI apps and agents across their lifecycle with model-supply-chain scanning, attack simulation and agentless runtime detection and response; model-agnostic runtime protection backed by a Sept 2026 $100M Series B.",
+    sources: [
+      { title: "HiddenLayer AI Security Platform", url: "https://marketplace.microsoft.com/en-us/product/hiddenlayerinc1690422428200.hiddenlayer-model-scanner?tab=Overview" },
+      { title: "HiddenLayer Pricing 2026", url: "https://costbench.com/software/ai-security/hiddenlayer/" },
+    ],
+  },
+  {
+    slug: "dashworks",
+    name: "Dashworks",
+    categorySlug: "ai-knowledge-management",
+    officialUrl: "https://www.dashworks.ai",
+    oneLiner: "AI assistant answering across 50+ connected work apps",
+    overview: "Connects to 50+ workplace apps and answers employee questions in natural language using a no-indexing architecture that queries source apps in real time rather than copying data into a separate store — a privacy-friendly alternative for enterprise knowledge management.",
+    rationale: "Connects to 50+ workplace apps and answers employee questions in natural language using a no-indexing architecture that queries source apps in real time rather than copying data into a separate store — a privacy-friendly alternative for enterprise knowledge management.",
+    pricing: "Team ~$12/seat/mo, Business ~$15/seat/mo (10-seat min); Enterprise custom; 14-day trial.",
+    sources: [
+      { title: "Dashworks Reviews & Pricing 2026", url: "https://www.softwareadvice.com/enterprise-search/dashworks-profile/" },
+      { title: "Dashworks 2026 Pricing & Alternatives", url: "https://www.getapp.com/development-tools-software/a/dashworks/" },
+    ],
+  },
+  {
+    slug: "mastra",
+    name: "Mastra",
+    categorySlug: "ai-agent-platforms",
+    officialUrl: "https://mastra.ai",
+    oneLiner: "TypeScript-first open-source framework for building AI agents",
+    overview: "A TypeScript-native agent framework (stable 1.0, Jan 2026) that fills the gap left by Python-dominated tooling; raised a $22M Series A led by Spark Capital and powers agent products at Brex, Replit and MongoDB.",
+    rationale: "A TypeScript-native agent framework (stable 1.0, Jan 2026) that fills the gap left by Python-dominated tooling; raised a $22M Series A led by Spark Capital and powers agent products at Brex, Replit and MongoDB.",
+    pricing: "Framework free (open source); Platform free starter tier, Teams $250/team/mo, Enterprise custom.",
+    sources: [
+      { title: "Mastra: TypeScript AI Agent Framework", url: "https://ai.engineer/orgs/mastra" },
+      { title: "Mastra brings AI agents to TypeScript", url: "https://www.contentedge.com/blog/mastra-typescript-ai-agent-framework" },
+    ],
+  },
+  {
+    slug: "zep",
+    name: "Zep",
+    categorySlug: "ai-agent-memory-context",
+    officialUrl: "https://www.getzep.com",
+    oneLiner: "Temporal knowledge-graph memory for AI agents",
+    overview: "Provides a temporal knowledge graph (Context Graph) that tracks how facts change over time, consistently ranked alongside the leading agent-memory platforms in 2026 with transparent usage-based pricing.",
+    rationale: "Provides a temporal knowledge graph (Context Graph) that tracks how facts change over time, consistently ranked alongside the leading agent-memory platforms in 2026 with transparent usage-based pricing.",
+    pricing: "Free tier (10,000 credits/mo); Flex $125/mo, Flex Plus $375/mo; Enterprise on consultation.",
+    sources: [
+      { title: "Mem0 vs Zep vs Letta compared", url: "https://www.agenticwire.news/article/mem0-zep-letta-agent-memory" },
+      { title: "Best AI Agent Memory Frameworks 2026", url: "https://atlan.com/know/best-ai-agent-memory-frameworks-2026/" },
+    ],
+  },
+  {
+    slug: "descope-agentic-identity-hub",
+    name: "Descope Agentic Identity Hub",
+    categorySlug: "ai-agent-identity-access-management",
+    officialUrl: "https://www.descope.com",
+    oneLiner: "Identity and access management built for AI agents",
+    overview: "A purpose-built identity provider managing AI agents and MCP servers as first-class identities, with OAuth 2.1, tool-level scopes and policy enforcement; v3.0 (Oct 2026) added governance for agent onboarding, approvals and auditing. Named a Sample Vendor in the 2026 Gartner Hype Cycle for Digital Identity.",
+    rationale: "A purpose-built identity provider managing AI agents and MCP servers as first-class identities, with OAuth 2.1, tool-level scopes and policy enforcement; v3.0 (Oct 2026) added governance for agent onboarding, approvals and auditing. Named a Sample Vendor in the 2026 Gartner Hype Cycle for Digital Identity.",
+    sources: [
+      { title: "Descope Agentic Identity Hub 3.0", url: "https://www.globenewswire.com/news-release/2026/10/15/3381680/0/en/descope-unveils-agentic-identity-hub-3-0-to-enhance-governance-and-control-for-ai-agents.html" },
+      { title: "Descope in 2026 Gartner Hype Cycle", url: "https://www.descope.com/blog/post/2026-gartner-hype-cycle-digital-identity" },
+    ],
+  },
+  {
+    slug: "zenity",
+    name: "Zenity",
+    categorySlug: "ai-agent-security-governance",
+    officialUrl: "https://zenity.io",
+    oneLiner: "Security and governance platform for enterprise AI agents",
+    overview: "Secures AI agents and low-code apps across development and runtime, identifying risks before deployment and monitoring behaviour after; its July 2026 Runtime Boundaries capability evaluates agent decisions against intent, identity, action, data and tools before execution.",
+    rationale: "Secures AI agents and low-code apps across development and runtime, identifying risks before deployment and monitoring behaviour after; its July 2026 Runtime Boundaries capability evaluates agent decisions against intent, identity, action, data and tools before execution.",
+    sources: [
+      { title: "7 Best AI Agent Governance Platforms 2026", url: "https://www.cloudeagle.ai/blogs/best-ai-agent-governance-platforms" },
+      { title: "Best AI Agent Governance Tools 2026", url: "https://sematext.com/blog/best-ai-agent-governance-tools/" },
+    ],
+  },
+  {
+    slug: "stripe-agentic-commerce-suite",
+    name: "Stripe Agentic Commerce Suite",
+    categorySlug: "ai-agent-payments-transactions",
+    officialUrl: "https://stripe.com/use-cases/agentic-commerce",
+    oneLiner: "Payment infrastructure for agent-driven commerce and checkout",
+    overview: "Lets businesses accept agent-initiated payments via Shared Payment Tokens and the Stripe Agent Toolkit, and underpins the open Agentic Commerce Protocol co-created with OpenAI; described in late 2026 as the leading self-serve agentic-payments option.",
+    rationale: "Lets businesses accept agent-initiated payments via Shared Payment Tokens and the Stripe Agent Toolkit, and underpins the open Agentic Commerce Protocol co-created with OpenAI; described in late 2026 as the leading self-serve agentic-payments option.",
+    sources: [
+      { title: "Mastercard vs Visa vs Stripe Agentic Commerce 2026", url: "https://risingwave.com/blog/mastercard-agent-pay-vs-visa-vs-stripe-agentic-commerce/" },
+      { title: "Agentic commerce — Stripe Docs", url: "https://docs.stripe.com/agentic-commerce" },
+    ],
+  },
+  {
+    slug: "gumloop",
+    name: "Gumloop",
+    categorySlug: "ai-workflow-automation",
+    officialUrl: "https://www.gumloop.com",
+    oneLiner: "No-code AI workflow automation for teams",
+    overview: "A no-code canvas for building AI-powered automations, strongest for high-volume AI batch jobs; raised a $50M Series B led by Benchmark (March 2026) with customers including Shopify, Ramp and Instacart.",
+    rationale: "A no-code canvas for building AI-powered automations, strongest for high-volume AI batch jobs; raised a $50M Series B led by Benchmark (March 2026) with customers including Shopify, Ramp and Instacart.",
+    pricing: "Free plan (5,000 credits/mo); Pro $37/mo (unlimited seats); Enterprise custom.",
+    sources: [
+      { title: "12 Best AI Workflow Automation Tools 2026", url: "https://www.taskade.com/blog/best-ai-automation-tools" },
+      { title: "Best AI Workflow Automation Tools 2026", url: "https://viktor.com/blog/ai-workflow-automation-tools" },
+    ],
+  },
+  {
+    slug: "stagehand",
+    name: "Stagehand",
+    categorySlug: "browser-computer-use-agents",
+    officialUrl: "https://www.stagehand.dev",
+    oneLiner: "Open-source SDK for AI browser agents",
+    overview: "Built by Browserbase, an open-source SDK that mixes AI-powered actions with deterministic Playwright-style page APIs so developers control how much AI to use, with first-class TypeScript, Python and Go SDKs.",
+    rationale: "Built by Browserbase, an open-source SDK that mixes AI-powered actions with deterministic Playwright-style page APIs so developers control how much AI to use, with first-class TypeScript, Python and Go SDKs.",
+    pricing: "SDK open source (MIT), free; cloud browsers via Browserbase have a free tier, Developer plan from $20/mo.",
+    sources: [
+      { title: "The SDK for browser agents — Stagehand", url: "https://www.stagehand.dev/" },
+      { title: "11 Best AI Browser Agents 2026", url: "https://www.firecrawl.dev/blog/best-browser-agents" },
+    ],
+  },
+  {
+    slug: "crewai",
+    name: "CrewAI",
+    categorySlug: "multi-agent-collaboration",
+    officialUrl: "https://www.crewai.com",
+    oneLiner: "Role-based framework for multi-agent collaboration",
+    overview: "Orchestrates teams of role-based agents (crews) that collaborate on structured, production-ready pipelines, and remains actively developed and standalone in 2026 (unlike AutoGen, now in maintenance mode).",
+    rationale: "Orchestrates teams of role-based agents (crews) that collaborate on structured, production-ready pipelines, and remains actively developed and standalone in 2026 (unlike AutoGen, now in maintenance mode).",
+    pricing: "Framework free (open source); cloud free Basic plan (50 workflow executions/mo); Enterprise custom.",
+    sources: [
+      { title: "AutoGen vs CrewAI 2026", url: "https://dev.to/sandbaseai/autogen-vs-crewai-multi-agent-showdown-2026-ifn" },
+      { title: "CrewAI vs AutoGen 2026", url: "https://thinking.inc/en/tool-comparisons/crewai-vs-autogen/" },
+    ],
+  },
+  {
+    slug: "manus",
+    name: "Manus",
+    categorySlug: "ai-personal-assistants",
+    officialUrl: "https://manus.im",
+    oneLiner: "Autonomous general-purpose AI agent assistant",
+    overview: "An autonomous general-purpose AI assistant that executes multi-step tasks end to end — from data analysis to building websites and apps — on a credit-based model with a free tier and transparent paid plans.",
+    rationale: "An autonomous general-purpose AI assistant that executes multi-step tasks end to end — from data analysis to building websites and apps — on a credit-based model with a free tier and transparent paid plans.",
+    pricing: "Free plan (300 daily credits); Pro $20/mo and $40/mo; Team $20/seat/mo; top tier $200/mo.",
+    sources: [
+      { title: "Manus Pricing 2026", url: "https://www.activepieces.com/blog/manus-pricing-2026-plans-credits-what-tasks-cost" },
+      { title: "Manus AI Review 2026", url: "https://cybernews.com/ai-tools/manus-ai-review/" },
+    ],
+  },
+  {
+    slug: "sierra",
+    name: "Sierra",
+    categorySlug: "enterprise-ai-automation",
+    officialUrl: "https://sierra.ai",
+    oneLiner: "Enterprise conversational AI agents with outcome-based pricing",
+    overview: "Co-founded by Bret Taylor, builds enterprise conversational AI agents known for outcome-based pricing (pay per successful resolution); announced $1.75B funding at a $30B valuation on Nov 23, 2026.",
+    rationale: "Co-founded by Bret Taylor, builds enterprise conversational AI agents known for outcome-based pricing (pay per successful resolution); announced $1.75B funding at a $30B valuation on Nov 23, 2026.",
+    sources: [
+      { title: "Sierra vs Decagon 2026", url: "https://resources.rework.com/tools/ai-agents/sierra-vs-decagon" },
+      { title: "Decagon vs Sierra AI 2026", url: "https://www.getmacha.com/blog/decagon-vs-sierra-ai" },
+    ],
+  },
+  {
+    slug: "gradient-labs",
+    name: "Gradient Labs",
+    categorySlug: "ai-customer-support",
+    officialUrl: "https://www.gradient-labs.ai",
+    oneLiner: "Autonomous support agent Otto for regulated industries",
+    overview: "Founded by ex-Monzo engineers, its agent Otto handles complex customer inquiries for banks, fintechs and insurers with resolution rates up to ~90%; raised a ~$13M Series A led by Redpoint and uses outcome-based pricing.",
+    rationale: "Founded by ex-Monzo engineers, its agent Otto handles complex customer inquiries for banks, fintechs and insurers with resolution rates up to ~90%; raised a ~$13M Series A led by Redpoint and uses outcome-based pricing.",
+    sources: [
+      { title: "Gradient Labs raises over €11M", url: "https://www.eu-startups.com/2025/07/london-based-gradient-labs-raises-over-e11-million-for-its-ai-customer-service-agent/" },
+      { title: "Gradient Labs raises $13M", url: "https://www.unite.ai/gradient-labs-raises-13m-to-bring-safe-ai-automation-to-regulated-industries/" },
+    ],
+  },
+  {
+    slug: "creatify",
+    name: "Creatify",
+    categorySlug: "ai-marketing-advertising",
+    officialUrl: "https://www.creatify.ai",
+    oneLiner: "AI agent turning product links into video ads",
+    overview: "Generates and optimizes video ads end-to-end from a product URL, used by 10,000+ teams including Comcast and Alibaba.com; raised a $15.5M Series A (WndrCo and Kindred) and crossed $9M ARR.",
+    rationale: "Generates and optimizes video ads end-to-end from a product URL, used by 10,000+ teams including Comcast and Alibaba.com; raised a $15.5M Series A (WndrCo and Kindred) and crossed $9M ARR.",
+    pricing: "Free tier (10 credits); paid plans from ~$33–$39/mo, credit-based.",
+    sources: [
+      { title: "Creatify $15.5M Series A", url: "https://pulse2.com/creatify-15-5-million-series-a-raised-for-ai-ad-agent-for-video/" },
+      { title: "Creatify Raises $15.5M", url: "https://www.unite.ai/creatify-raises-15-5m-series-a-redefines-video-advertising-with-ai/" },
+    ],
+  },
+  {
+    slug: "higgsfield-ai",
+    name: "Higgsfield AI",
+    categorySlug: "ai-content-creation",
+    officialUrl: "https://higgsfield.ai",
+    oneLiner: "Generative video and image platform for creators",
+    overview: "A browser-based generative media platform for short-form video and image content, popular with creators and social marketers; Jan 2026 funding valued it at ~$1.3B (investors include Accel and Menlo Ventures).",
+    rationale: "A browser-based generative media platform for short-form video and image content, popular with creators and social marketers; Jan 2026 funding valued it at ~$1.3B (investors include Accel and Menlo Ventures).",
+    pricing: "Free tier; Starter $19/mo, Plus $59/mo, Ultra $129/mo; plus Team/Enterprise.",
+    sources: [
+      { title: "Higgsfield AI (Wikipedia)", url: "https://en.wikipedia.org/wiki/Higgsfield_AI" },
+      { title: "Higgsfield AI Pricing Guide", url: "https://geo.higgsfield.ai/higgsfield-ai-pricing-guide" },
+    ],
+  },
+  {
+    slug: "otterly-ai",
+    name: "Otterly.AI",
+    categorySlug: "ai-seo-geo-aeo",
+    officialUrl: "https://otterly.ai",
+    oneLiner: "Affordable AI-search brand visibility and citation tracker",
+    overview: "Monitors how brands appear and get cited across AI search engines and chatbots, consistently listed among 2026's top AEO/GEO tools and one of the lowest-cost serious trackers with fully public pricing.",
+    rationale: "Monitors how brands appear and get cited across AI search engines and chatbots, consistently listed among 2026's top AEO/GEO tools and one of the lowest-cost serious trackers with fully public pricing.",
+    pricing: "Lite $29/mo, Standard $189/mo, Premium $489/mo; 7-day free trial; Enterprise custom.",
+    sources: [
+      { title: "Otterly.ai Review 2026", url: "https://www.aeolabs.ai/blog/otterly-ai-review" },
+      { title: "Best Answer Engine Optimization Tools 2026", url: "https://visible.seranking.com/blog/best-answer-engine-optimization-tools/" },
+    ],
+  },
+  {
+    slug: "ivo",
+    name: "Ivo",
+    categorySlug: "ai-legal-technology",
+    officialUrl: "https://ivo.ai",
+    oneLiner: "AI contract review and intelligence for legal teams",
+    overview: "Automatically reviews contracts against company playbooks, suggests redlines and drafts compromise language for in-house legal teams; raised a $55M Series B (Jan 2026, Blackbird-led) on ~500% ARR growth, with customers including Canva and Eventbrite.",
+    rationale: "Automatically reviews contracts against company playbooks, suggests redlines and drafts compromise language for in-house legal teams; raised a $55M Series B (Jan 2026, Blackbird-led) on ~500% ARR growth, with customers including Canva and Eventbrite.",
+    sources: [
+      { title: "Ivo raises $55m Series B", url: "https://legaltechnology.com/2026/01/20/contract-review-platform-ivo-raises-55m-series-b/" },
+      { title: "Meet Ivo, legal AI for contracts", url: "https://www.forbes.com/sites/davidprosser/2025/02/05/meet-ivo-the-legal-ai-that-will-review-your-contracts/" },
+    ],
+  },
+  {
+    slug: "metaview",
+    name: "Metaview",
+    categorySlug: "ai-hr-recruitment",
+    officialUrl: "https://www.metaview.ai",
+    oneLiner: "Agentic recruiting platform that sources, screens, schedules",
+    overview: "Runs connected AI agents across the hiring funnel for sourcing, screening, scheduling and interview notes; raised a $60M Series C (Sept 2026, Insight Partners-led, ~$110M total).",
+    rationale: "Runs connected AI agents across the hiring funnel for sourcing, screening, scheduling and interview notes; raised a $60M Series C (Sept 2026, Insight Partners-led, ~$110M total).",
+    pricing: "Notetaker $60/user/mo; Sourcing agent $100–$300; Application Review from $150/500 reviews.",
+    sources: [
+      { title: "Metaview Raises $60M", url: "https://www.techrepublic.com/article/news-metaview-60m-ai-recruiting-agents/" },
+      { title: "Metaview $60M Series C", url: "https://www.unite.ai/metaview-raises-60m-series-c-to-expand-ai-recruiting-platform/" },
+    ],
+  },
+  {
+    slug: "prophet-security",
+    name: "Prophet Security",
+    categorySlug: "ai-cybersecurity",
+    officialUrl: "https://www.prophetsecurity.ai",
+    oneLiner: "Agentic AI SOC analyst that autonomously investigates alerts",
+    overview: "An agentic SOC platform that autonomously triages and investigates alerts, hunts threats and tunes detections to cut analyst toil; raised a $30M Series A led by Accel (~$41M total).",
+    rationale: "An agentic SOC platform that autonomously triages and investigates alerts, hunts threats and tunes detections to cut analyst toil; raised a $30M Series A led by Accel (~$41M total).",
+    sources: [
+      { title: "Prophet Security $30M Series A", url: "https://vctavern.com/prophet-security-raises-30m-series-a-led-by-accel-to-launch-its-agentic-ai-soc-platform/" },
+      { title: "Prophet Security $30M for AI SOC", url: "https://inforcapital.com/news/prophet-security-secures-30m-in-series-a-for-ai-soc-platform/" },
+    ],
+  },
+  {
+    slug: "schoolai",
+    name: "SchoolAI",
+    categorySlug: "ai-education-learning",
+    officialUrl: "https://schoolai.com",
+    oneLiner: "Teacher-controlled, student-safe AI Spaces for K-12",
+    overview: "Provides supervised 'Spaces' (200,000+ premade), real-time monitoring, district governance and LMS/SIS integration, and is ESSA Level III validated for federal funding eligibility; free for teachers with paid school/district tiers.",
+    rationale: "Provides supervised 'Spaces' (200,000+ premade), real-time monitoring, district governance and LMS/SIS integration, and is ESSA Level III validated for federal funding eligibility; free for teachers with paid school/district tiers.",
+    pricing: "Free teacher tier; paid school tier roughly $5–$10 per student/year; district custom.",
+    sources: [
+      { title: "SchoolAI Review 2026", url: "https://bestaiforeducation.com/reviews/schoolai" },
+      { title: "SchoolAI Spaces", url: "https://teachustechnology.com/schoolai-spaces-teacher-controlled-ai-for-students/" },
+    ],
+  },
+  {
+    slug: "wanderlog",
+    name: "Wanderlog",
+    categorySlug: "ai-travel",
+    officialUrl: "https://wanderlog.com",
+    oneLiner: "AI trip planner with collaborative day-by-day itineraries",
+    overview: "Builds collaborative, map-based itineraries with AI suggestions, route optimization and booking imports, widely used for road trips and multi-city travel, with transparent public pricing and strong adoption.",
+    rationale: "Builds collaborative, map-based itineraries with AI suggestions, route optimization and booking imports, widely used for road trips and multi-city travel, with transparent public pricing and strong adoption.",
+    pricing: "Free tier; Pro ~$39.99/year unlocks AI features, offline access and route optimization.",
+    sources: [
+      { title: "Wanderlog Review 2026", url: "https://bestaifortravel.com/reviews/wanderlog" },
+      { title: "Wanderlog Pro Cost 2026", url: "https://travel-stories.12f.dk/blog/wanderlog-pro-cost/" },
+    ],
+  },
+  {
+    slug: "deepseek-v4",
+    name: "DeepSeek V4",
+    categorySlug: "foundation-models-llms",
+    officialUrl: "https://www.deepseek.com",
+    oneLiner: "Open, ultra-cheap frontier reasoning and coding LLM",
+    overview: "DeepSeek's V4 line (latest V4.1 Flash) delivers near-top-tier reasoning and coding at a fraction of US-lab prices via an open API, widely benchmarked as best price-to-performance among frontier providers.",
+    rationale: "DeepSeek's V4 line (latest V4.1 Flash) delivers near-top-tier reasoning and coding at a fraction of US-lab prices via an open API, widely benchmarked as best price-to-performance among frontier providers.",
+    pricing: "Public per-million-token API pricing (deepseek-flash ~$0.30 in / $1.20 out at peak; off-peak roughly half, cache-hit discounts).",
+    sources: [
+      { title: "DeepSeek official site", url: "https://www.deepseek.com/" },
+      { title: "DeepSeek API pricing (docs)", url: "https://api-docs.deepseek.com/quick_start/pricing" },
+    ],
+  },
+  {
+    slug: "ibm-granite-4-0",
+    name: "IBM Granite 4.0",
+    categorySlug: "small-language-models",
+    officialUrl: "https://www.ibm.com/granite",
+    oneLiner: "Open, efficient enterprise small models for edge and agents",
+    overview: "Granite 4.0 uses a hybrid Mamba/Transformer design that sharply cuts memory needs, with genuinely small Micro (~3B) and Nano checkpoints for edge and agentic tool-calling; the first open model family certified under ISO 42001 and cryptographically signed.",
+    rationale: "Granite 4.0 uses a hybrid Mamba/Transformer design that sharply cuts memory needs, with genuinely small Micro (~3B) and Nano checkpoints for edge and agentic tool-calling; the first open model family certified under ISO 42001 and cryptographically signed.",
+    pricing: "Open weights, free under Apache 2.0; also usage-based via IBM watsonx.ai.",
+    sources: [
+      { title: "Granite 4.0 (IBM docs)", url: "https://www.ibm.com/granite/docs/models/granite4-0" },
+      { title: "IBM Granite 4.0 Nano Series (MarkTechPost)", url: "https://www.marktechpost.com/2025/10/29/ibm-ai-team-releases-granite-4-0-nano-series-compact-and-open-source-small-models-built-for-ai-at-the-edge/" },
+    ],
+  },
+  {
+    slug: "qwen3-vl",
+    name: "Qwen3-VL",
+    categorySlug: "multimodal-ai-models",
+    officialUrl: "https://github.com/QwenLM/Qwen3-VL",
+    oneLiner: "Open-weight vision-language models rivaling top proprietary VLMs",
+    overview: "Alibaba's Qwen3-VL spans 3B/8B edge sizes up to a 235B MoE flagship with strong OCR, document, video and grounding; the flagship matches or surpasses leading proprietary VLMs on visual benchmarks.",
+    rationale: "Alibaba's Qwen3-VL spans 3B/8B edge sizes up to a 235B MoE flagship with strong OCR, document, video and grounding; the flagship matches or surpasses leading proprietary VLMs on visual benchmarks.",
+    pricing: "Open weights (Apache 2.0), free to self-host; hosted API usage-based via Alibaba Cloud Model Studio.",
+    sources: [
+      { title: "Alibaba Launches Qwen3-VL (Analytics India Mag)", url: "https://analyticsindiamag.com/ai-news-updates/alibaba-launches-qwen3-vl-with-open-source-flagship-model" },
+      { title: "Best Open-Source Vision Language Models 2026 (BentoML)", url: "https://www.bentoml.com/blog/multimodal-ai-a-guide-to-open-source-vision-language-models" },
+    ],
+  },
+  {
+    slug: "flux-3-black-forest-labs",
+    name: "FLUX 3 (Black Forest Labs)",
+    categorySlug: "ai-image-generation",
+    officialUrl: "https://blackforestlabs.ai",
+    oneLiner: "State-of-the-art open-weight image generation and editing",
+    overview: "Black Forest Labs' FLUX line (flagship FLUX 3 Image plus the editing-focused Klein variant) is a leading text-to-image and editing model noted for photorealism and product work, from the team behind the original Stable Diffusion research.",
+    rationale: "Black Forest Labs' FLUX line (flagship FLUX 3 Image plus the editing-focused Klein variant) is a leading text-to-image and editing model noted for photorealism and product work, from the team behind the original Stable Diffusion research.",
+    pricing: "Usage-based API pricing published at bfl.ai; select FLUX models released as open weights for self-hosting.",
+    sources: [
+      { title: "10 Best AI Image Generators 2026 (fal.ai)", url: "https://fal.ai/learn/tools/ai-image-generators" },
+      { title: "Black Forest Labs official site", url: "https://blackforestlabs.ai/" },
+    ],
+  },
+  {
+    slug: "cartesia-sonic",
+    name: "Cartesia (Sonic)",
+    categorySlug: "ai-audio-speech-models",
+    officialUrl: "https://cartesia.ai",
+    oneLiner: "Ultra-low-latency, realistic streaming voice synthesis",
+    overview: "Cartesia's Sonic is a top-ranked TTS model that led the Artificial Analysis Speech Arena in 2026, built on a state-space architecture for sub-100ms streaming latency across 40+ languages, purpose-built for real-time voice agents.",
+    rationale: "Cartesia's Sonic is a top-ranked TTS model that led the Artificial Analysis Speech Arena in 2026, built on a state-space architecture for sub-100ms streaming latency across 40+ languages, purpose-built for real-time voice agents.",
+    pricing: "Free (20K credits/mo); Pro $5/mo; Startup $49/mo; Scale $299/mo; Enterprise custom.",
+    sources: [
+      { title: "Cartesia pricing (official)", url: "https://cartesia.ai/pricing" },
+      { title: "Best AI Text to Speech Models 2026 (EachLabs)", url: "https://www.eachlabs.ai/blog/best-ai-text-to-speech-models-2026" },
+    ],
+  },
+  {
+    slug: "qdrant",
+    name: "Qdrant",
+    categorySlug: "ai-search-retrieval",
+    officialUrl: "https://qdrant.tech",
+    oneLiner: "Open-source vector database for production AI retrieval",
+    overview: "A high-performance open-source vector database widely adopted as retrieval infrastructure for production AI agents in 2026, praised for fast filtered search and a tunable, composable architecture.",
+    rationale: "A high-performance open-source vector database widely adopted as retrieval infrastructure for production AI agents in 2026, praised for fast filtered search and a tunable, composable architecture.",
+    pricing: "Free-forever tier (1GB cluster); usage-based Standard managed cloud; Premium enterprise; self-host free.",
+    sources: [
+      { title: "Qdrant pricing (official)", url: "https://qdrant.tech/pricing/" },
+      { title: "Best Vector Databases 2026 (DataCamp)", url: "https://www.datacamp.com/blog/the-top-5-vector-databases" },
+    ],
+  },
+  {
+    slug: "tonic-ai",
+    name: "Tonic.ai",
+    categorySlug: "synthetic-data-generation",
+    officialUrl: "https://www.tonic.ai",
+    oneLiner: "High-fidelity synthetic test and AI-training data",
+    overview: "Tonic.ai offers a broad synthetic-data suite (Structural, Textual, Fabricate) that turns production databases into safe, realistic test and training data with de-identification and privacy controls.",
+    rationale: "Tonic.ai offers a broad synthetic-data suite (Structural, Textual, Fabricate) that turns production databases into safe, realistic test and training data with de-identification and privacy controls.",
+    pricing: "Tonic Fabricate free ($10/mo credits), Plus $29/mo; Structural and Textual usage-based/custom; Enterprise by quote.",
+    sources: [
+      { title: "Tonic.ai pricing (official)", url: "https://www.tonic.ai/pricing" },
+      { title: "15 best synthetic data tools 2026 (Guideflow)", url: "https://www.guideflow.com/blog/synthetic-data-tools" },
+    ],
+  },
+  {
+    slug: "hippocratic-ai-polaris",
+    name: "Hippocratic AI (Polaris)",
+    categorySlug: "domain-specific-ai-models",
+    officialUrl: "https://www.hippocraticai.com",
+    oneLiner: "Safety-focused healthcare LLM for clinical voice agents",
+    overview: "Hippocratic AI builds Polaris, a healthcare-specific LLM 'constellation' where safety models cross-check a primary model to power non-diagnostic clinical voice agents, validated across hundreds of thousands of test calls with licensed clinicians; raised $126M at a $3.5B valuation.",
+    rationale: "Hippocratic AI builds Polaris, a healthcare-specific LLM 'constellation' where safety models cross-check a primary model to power non-diagnostic clinical voice agents, validated across hundreds of thousands of test calls with licensed clinicians; raised $126M at a $3.5B valuation.",
+    sources: [
+      { title: "Hippocratic AI official site", url: "https://www.hippocraticai.com/" },
+      { title: "Hippocratic AI Polaris 5.0 (Healthcare Technology Report)", url: "https://thehealthcaretechnologyreport.com/hippocratic-ai-launches-polaris-5-0-to-outperform-major-frontier-models-on-medical-safety/" },
+    ],
+  },
+  {
+    slug: "physical-intelligence",
+    name: "Physical Intelligence",
+    categorySlug: "ai-robotics",
+    officialUrl: "https://www.physicalintelligence.company/",
+    oneLiner: "General-purpose foundation models that control any robot",
+    overview: "Builds vision-language-action foundation models (the π0 and π0.7 series) aimed at letting a single model control many different robots across dexterous tasks; π0.7 shipped April 2026 and models are available via a Pi API beta, with ~$1.1B+ raised.",
+    rationale: "Builds vision-language-action foundation models (the π0 and π0.7 series) aimed at letting a single model control many different robots across dexterous tasks; π0.7 shipped April 2026 and models are available via a Pi API beta, with ~$1.1B+ raised.",
+    sources: [
+      { title: "Physical Intelligence Inc. (Wikipedia)", url: "https://en.wikipedia.org/wiki/Physical_Intelligence_Inc." },
+      { title: "π0.7: a Steerable Model", url: "https://www.pi.website/blog/pi07" },
+    ],
+  },
+  {
+    slug: "wayve",
+    name: "Wayve",
+    categorySlug: "autonomous-vehicles",
+    officialUrl: "https://wayve.ai/",
+    oneLiner: "Embodied-AI self-driving software, hardware-agnostic",
+    overview: "Develops an end-to-end embodied-AI driving foundation model (AV2.0) that is hardware-agnostic rather than HD-map dependent; in 2026 signed deals to launch commercial robotaxi service with Uber in London and Uber/Nissan in Tokyo, plus a global L2++ deal with Nissan.",
+    rationale: "Develops an end-to-end embodied-AI driving foundation model (AV2.0) that is hardware-agnostic rather than HD-map dependent; in 2026 signed deals to launch commercial robotaxi service with Uber in London and Uber/Nissan in Tokyo, plus a global L2++ deal with Nissan.",
+    sources: [
+      { title: "Robotaxis: latest developments (Smart Cities Dive)", url: "https://www.smartcitiesdive.com/news/robotaxi-waymo-motional-zoox-tesla-uber-lyft/759895/" },
+      { title: "Waymo has the robotaxi lead (SF Standard)", url: "https://sfstandard.com/2026/01/07/waymo-has-robotaxi-lead-tesla-zoox-uber-coming-streets/" },
+    ],
+  },
+  {
+    slug: "altana",
+    name: "Altana",
+    categorySlug: "ai-supply-chain-logistics",
+    officialUrl: "https://altana.ai/",
+    oneLiner: "AI knowledge graph mapping the global supply chain",
+    overview: "Altana's Atlas uses AI over customs records, shipping data and ownership filings to build a multi-tier map of global trade (an estimated ~50% of trade, 600M+ companies), letting firms trace supplier dependencies several tiers deep and flag risk before disruption.",
+    rationale: "Altana's Atlas uses AI over customs records, shipping data and ownership filings to build a multi-tier map of global trade (an estimated ~50% of trade, 600M+ companies), letting firms trace supplier dependencies several tiers deep and flag risk before disruption.",
+    sources: [
+      { title: "11 Top AI Supply Chain Platforms 2026 (Shipium)", url: "https://hub.shipium.com/content/ai-supply-chain-platforms/" },
+      { title: "Best AI Supply Chain Tools 2026 (Dupple)", url: "https://dupple.com/learn/best-ai-supply-chain-tools" },
+    ],
+  },
+  {
+    slug: "daydream",
+    name: "Daydream",
+    categorySlug: "ai-retail-ecommerce",
+    officialUrl: "https://daydream.ing/",
+    oneLiner: "Chat-based AI fashion shopping agent across thousands of brands",
+    overview: "A chat- and image-based AI shopping platform that searches 10,000+ brands and, as of its November 2026 launch, runs an autonomous agent that can discover, virtually try on and authorize purchases with participating retailers.",
+    rationale: "A chat- and image-based AI shopping platform that searches 10,000+ brands and, as of its November 2026 launch, runs an autonomous agent that can discover, virtually try on and authorize purchases with participating retailers.",
+    pricing: "Free for shoppers; you pay only for items bought from linked retailers.",
+    sources: [
+      { title: "Daydream launches AI shopping agent (Axios)", url: "https://www.axios.com/2026/11/18/daydream-personal-shopping-agent-ai-assistant" },
+      { title: "Daydream wants to upend online shopping (Fast Company)", url: "https://www.fastcompany.com/91356656/online-shopping-is-about-to-ditch-the-search-bar-your-closet-will-thank-you" },
+    ],
+  },
+  {
+    slug: "rechat",
+    name: "Rechat",
+    categorySlug: "ai-real-estate",
+    officialUrl: "https://rechat.ai/",
+    oneLiner: "AI operating system unifying real-estate CRM, marketing, transactions",
+    overview: "Positions itself as an AI operating system and super app for real estate, connecting contacts, marketing and transactions with an AI assistant (Lucy); in Aug 2026 launched an MCP server letting Claude and ChatGPT act securely inside a brokerage's data.",
+    rationale: "Positions itself as an AI operating system and super app for real estate, connecting contacts, marketing and transactions with an AI assistant (Lucy); in Aug 2026 launched an MCP server letting Claude and ChatGPT act securely inside a brokerage's data.",
+    sources: [
+      { title: "Rechat Pricing 2026 (Luxury Presence)", url: "https://www.luxurypresence.com/blogs/rechat-pricing/" },
+      { title: "Rechat Reviews Nov 2026 (G2)", url: "https://www.g2.com/products/rechat/reviews" },
+    ],
+  },
+  {
+    slug: "convai",
+    name: "Convai",
+    categorySlug: "ai-gaming",
+    officialUrl: "https://convai.com/",
+    oneLiner: "Real-time conversational AI NPCs with memory and engine plugins",
+    overview: "An SDK and platform for real-time conversational NPCs in games and virtual worlds, providing dialogue, voice, long-term memory, vision and action APIs with plugins for Unity, Unreal and web; engine-agnostic and independent.",
+    rationale: "An SDK and platform for real-time conversational NPCs in games and virtual worlds, providing dialogue, voice, long-term memory, vision and action APIs with plugins for Unity, Unreal and web; engine-agnostic and independent.",
+    pricing: "Free tier (100 interactions/mo); Indie Dev $29/mo; Professional $99/mo; Scale $499/mo; Enterprise custom.",
+    sources: [
+      { title: "Convai Review 2026 (AI Central Resources)", url: "https://www.aicentralresources.com/tool/convai" },
+      { title: "Convai Explained 2026 (Arcanum RPGs)", url: "https://arcanumrpgs.com/blog/convai/" },
+    ],
+  },
+  {
+    slug: "insilico-medicine",
+    name: "Insilico Medicine",
+    categorySlug: "ai-in-drug-discovery",
+    officialUrl: "https://insilico.com/",
+    oneLiner: "Generative-AI drug discovery; AI-designed drug in Phase 3",
+    overview: "Runs an end-to-end generative-AI drug discovery stack (Pharma.AI, incl. PandaOmics and Chemistry42); in Sept 2026 its rentosertib became the first drug with both an AI-discovered target and an AI-designed molecule to enter Phase 3, and it signed a $2.75B discovery deal with Eli Lilly.",
+    rationale: "Runs an end-to-end generative-AI drug discovery stack (Pharma.AI, incl. PandaOmics and Chemistry42); in Sept 2026 its rentosertib became the first drug with both an AI-discovered target and an AI-designed molecule to enter Phase 3, and it signed a $2.75B discovery deal with Eli Lilly.",
+    sources: [
+      { title: "Insilico Medicine (Wikipedia)", url: "https://en.wikipedia.org/wiki/Insilico_Medicine" },
+      { title: "Top AI Biotech Companies 2026 (Scispot)", url: "https://www.scispot.com/blog/top-ai-biotech-companies" },
+    ],
+  },
+  {
+    slug: "sylvera",
+    name: "Sylvera",
+    categorySlug: "ai-climate-energy",
+    officialUrl: "https://www.sylvera.com/",
+    oneLiner: "AI-driven ratings and data for carbon credit quality",
+    overview: "Uses machine learning, satellite imagery and LiDAR to rate carbon credit projects on an AAA–D scale across carbon impact, additionality, permanence and co-benefits, functioning as an independent 'source of truth' for carbon markets.",
+    rationale: "Uses machine learning, satellite imagery and LiDAR to rate carbon credit projects on an AAA–D scale across carbon impact, additionality, permanence and co-benefits, functioning as an independent 'source of truth' for carbon markets.",
+    sources: [
+      { title: "Sylvera Raises $32M (Index Ventures)", url: "https://www.indexventures.com/perspectives/sylvera-raises-32m-to-become-source-of-truth-in-carbon-markets/" },
+      { title: "Sylvera Carbon Market Data Snapshot Q3 2026", url: "https://www.sylvera.com/blog/q3-2026-carbon-data-snapshot" },
+    ],
+  },
+  {
+    slug: "lila-sciences",
+    name: "Lila Sciences",
+    categorySlug: "ai-scientific-research",
+    officialUrl: "https://www.lila.ai/",
+    oneLiner: "Scientific superintelligence with autonomous AI science factories",
+    overview: "Pairs an AI 'brain' with autonomous robotic 'AI Science Factory' labs that generate hypotheses, design and run experiments and learn in real time across materials, chemicals, therapeutics and energy; raised a $350M Series A in June 2026 (~$550M total).",
+    rationale: "Pairs an AI 'brain' with autonomous robotic 'AI Science Factory' labs that generate hypotheses, design and run experiments and learn in real time across materials, chemicals, therapeutics and energy; raised a $350M Series A in June 2026 (~$550M total).",
+    sources: [
+      { title: "Lila Sciences Raises $350M (FinSMEs)", url: "https://www.finsmes.com/2026/06/lila-sciences-raises-350m-in-series-a-funding.html" },
+      { title: "Lila Sciences official site", url: "https://www.lila.ai/" },
+    ],
+  },
+];
+
+const weeklyPickCats = new Set(weeklyRepicks.map((s) => s.categorySlug));
+export const products: Product[] = [
+  ...[...baseProducts, ...previewProducts].filter((p) => !weeklyPickCats.has(p.categorySlug)),
+  ...weeklyRepicks.map(weeklyPick),
+].map((p) => ({
   ...p,
   ...(enrichment[p.slug] ?? {}),
   logo: LOGO_SLUGS.has(p.slug) ? `/logos/${p.slug}.png` : undefined,
@@ -2246,6 +3018,8 @@ export const takeaways: string[] = [
 export interface ArchivePick {
   categorySlug: string;
   name: string;
+  slug?: string; // explicit page slug; preserves the original /tools URL when the
+  // tool's product slug differs from slugify(name) (SEO: avoids 404 on archival)
   tagline: string;
   shortDescription: string;
   overview?: string; // deeper original write-up (verified picks); renders when present
@@ -2278,6 +3052,7 @@ export const archiveEditions: ArchiveEdition[] = [
     {
       categorySlug: "ai-cloud-platforms",
       name: "Google Cloud A5X (Vera Rubin)",
+      slug: "google-cloud-a5x-vera-rubin",
       tagline: "A5X instances on NVIDIA Vera Rubin NVL72",
       shortDescription: "GA GPU instances on NVIDIA's Vera Rubin platform.",
       overview: "Google Cloud announced general availability of A5X instances built on the NVIDIA Vera Rubin NVL72 platform, a new tier of accelerated compute for large-scale AI training and inference.",
@@ -2550,6 +3325,7 @@ export const archiveEditions: ArchiveEdition[] = [
     {
       categorySlug: "domain-specific-ai-models",
       name: "Writer",
+      slug: "writer-palmyra",
       tagline: "Enterprise domain models",
       shortDescription: "Palmyra domain-specific enterprise models.",
       overview: "Writer builds the Palmyra family of domain-specific enterprise models and an AI platform tuned for regulated industries like finance and healthcare.",
@@ -2564,6 +3340,7 @@ export const archiveEditions: ArchiveEdition[] = [
     {
       categorySlug: "ai-agent-platforms",
       name: "Google ADK 2.0",
+      slug: "google-adk-2",
       tagline: "Graph-based multi-agent orchestration framework",
       shortDescription: "Agent Development Kit with graph-based orchestration.",
       overview: "Google's Agent Development Kit 2.0 moves from hierarchical execution to a graph-based engine supporting coordinator agents, sub-agent delegation and fan-out/fan-in multi-agent patterns.",
@@ -2593,6 +3370,7 @@ export const archiveEditions: ArchiveEdition[] = [
     {
       categorySlug: "ai-agent-identity-access-management",
       name: "Auth0 for AI Agents",
+      slug: "auth0-ai",
       tagline: "Identity & access for agents",
       shortDescription: "Auth and fine-grained access for agents.",
       overview: "Auth0 provides identity and access management with token issuance and fine-grained authorisation, giving AI agents a verifiable identity and scoped permissions.",
@@ -2694,6 +3472,7 @@ export const archiveEditions: ArchiveEdition[] = [
     {
       categorySlug: "enterprise-ai-automation",
       name: "Hunter by Salesforce",
+      slug: "salesforce-hunter",
       tagline: "Outbound AI sales agent in Slack, Teams & Claude",
       shortDescription: "Outbound AI sales agent that meets reps in chat.",
       overview: "Hunter is Salesforce's outbound AI sales agent that meets reps where they work, Slack, Teams and Claude, with a full release planned for November 2026 after a pilot.",
@@ -2950,6 +3729,7 @@ export const archiveEditions: ArchiveEdition[] = [
     {
       categorySlug: "ai-cybersecurity",
       name: "CrowdStrike Charlotte AI",
+      slug: "crowdstrike-charlotte",
       tagline: "AI security operations",
       shortDescription: "Agentic detection and response.",
       overview: "CrowdStrike's Falcon platform with Charlotte AI applies agentic AI to threat detection, triage and response across endpoints and cloud.",
@@ -4032,7 +4812,7 @@ export function slugify(name: string): string {
     .replace(/^-+|-+$/g, "");
 }
 
-export const archivePickSlug = (pick: ArchivePick): string => slugify(pick.name);
+export const archivePickSlug = (pick: ArchivePick): string => pick.slug ?? slugify(pick.name);
 
 function archivePickToProduct(pick: ArchivePick, editionLabel: string): Product {
   const slug = archivePickSlug(pick);
