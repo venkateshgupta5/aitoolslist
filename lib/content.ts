@@ -1857,8 +1857,9 @@ const enrichment: Record<string, Partial<Product>> = {
 
 // Slugs with a compressed logo in /public/logos (see scripts; initials otherwise).
 const LOGO_SLUGS = new Set([
+  "cleo",
   // Week of Nov 30 – Dec 6, 2026 discovery picks (52)
-  "copilot-money", "nebius-ai-cloud", "volcano", "gptqmodel", "executorch", "drivenets-network-cloud-ai",
+  "copilot-money", "nebius-ai-cloud", "volcano", "executorch", "drivenets-network-cloud-ai",
   "hammerspace", "prime-intellect", "portkey", "augment-code", "confident-ai", "fireworks-ai",
   "latitude", "fal-ai", "hiddenlayer", "dashworks", "mastra", "zep",
   "descope-agentic-identity-hub", "zenity", "stripe-agentic-commerce-suite", "gumloop", "stagehand", "crewai",
@@ -1884,23 +1885,18 @@ const LOGO_SLUGS = new Set([
   "isomorphic-labs",
   "lago",
   // Curated preview tools (logos fetched 2026-11-23)
-  "nvidia-run-ai", "deepspeed", "unsloth", "llama-cpp", "nvidia-spectrum-x",
+  "nvidia-run-ai", "unsloth", "nvidia-spectrum-x",
   "vast-data", "cerebras", "vast-ai", "microsoft-phi", "google-gemini",
   "midjourney", "runway", "elevenlabs", "cohere", "mostly-ai", "writer-palmyra",
-  "mem0", "auth0-ai", "lasso-security", "skyfire", "n8n", "browser-use",
+  "mem0", "auth0-ai", "lasso-security", "n8n", "browser-use",
   "chatgpt", "openrouter", "together-ai", "promptlayer", "replicate", "lakera",
   "scale-ai", "glean", "sourcegraph", "jasper", "canva", "profound", "harvey",
-  "eightfold-ai", "crowdstrike-charlotte", "khanmigo", "figure-ai", "waymo",
-  "covariant", "blue-yonder", "shopify-sidekick", "eliseai", "inworld-ai",
+  "eightfold-ai", "crowdstrike-charlotte", "khanmigo", "figure-ai", "waymo", "blue-yonder", "shopify-sidekick", "eliseai", "inworld-ai",
   "watershed", "futurehouse",
   // Archive-edition tools (logos fetched 2026-11-23)
-  "fuxi", "phone-harness", "pgbot", "costperprompt", "xyne-spaces", "perimeter-compute",
-  "reverify", "tel-agent", "voicemem", "tabtin", "operator-memory", "runable",
-  "shadcn-lint", "engrim", "dyno-lab", "pizza-bot", "alphacode", "andee", "typellm",
-  "strands-decider", "openspline", "tinyaiarena", "openobserve", "artex", "indra",
-  "grandet", "agent-box", "healthleap", "agent-ui", "cvengine", "stashdock",
-  "landmines", "sphinx", "modal", "formation-bio", "websitebench", "db-branch",
-  "agentic-identity-broker",
+  "fuxi", "phone-harness", "costperprompt", "xyne-spaces", "perimeter-compute", "tabtin", "runable", "dyno-lab", "alphacode", "andee", "typellm", "openspline", "tinyaiarena", "openobserve", "indra",
+  "grandet", "healthleap", "agent-ui", "stashdock",
+  "landmines", "sphinx", "modal", "formation-bio", "websitebench",
 ]);
 
 // ── Curated preview tools (one per otherwise-empty category) ──

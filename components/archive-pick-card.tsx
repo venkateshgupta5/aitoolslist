@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { ArchivePickSlot } from "@/lib/content";
-import { archivePickSlug } from "@/lib/content";
+import { archivePickSlug, toolPageBySlug } from "@/lib/content";
 import { VerificationBadge } from "@/components/verification-badge";
 import { ToolLogo } from "@/components/tool-logo";
 
@@ -43,7 +43,7 @@ export function ArchivePickCard({
           <Link href={`/tools/${archivePickSlug(pick)}`} className="mt-3 flex items-start gap-3">
             <ToolLogo
               name={pick.name}
-              logo={`/logos/${archivePickSlug(pick)}.png`}
+              logo={toolPageBySlug(archivePickSlug(pick))?.logo}
               categorySlug={category.slug}
               size={44}
               className="rounded-xl"

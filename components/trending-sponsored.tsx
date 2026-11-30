@@ -64,7 +64,7 @@ export function TrendingSponsored({ items }: { items: TrendingItem[] }) {
 
   return (
     <section
-      aria-label="Trending now (sponsored)"
+      aria-label="Featured this week"
       className="mx-auto max-w-6xl px-4 pt-14 sm:px-6 sm:pt-16"
     >
       {/* Header */}
@@ -78,11 +78,11 @@ export function TrendingSponsored({ items }: { items: TrendingItem[] }) {
               </svg>
             </span>
             <h2 className="font-display text-2xl font-bold tracking-tight text-ink-900 sm:text-3xl">
-              Trending now
+              Featured this week
             </h2>
           </div>
           <span className="rounded-full border border-ink-200 bg-ink-50 px-2.5 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-ink-500">
-            Sponsored
+            Editorial
           </span>
         </div>
 
@@ -160,7 +160,7 @@ export function TrendingSponsored({ items }: { items: TrendingItem[] }) {
                     <path d="M7 17 17 7" />
                     <path d="M8 7h9v9" />
                   </svg>
-                  Trending
+                  Featured
                 </span>
               </div>
 
@@ -194,7 +194,7 @@ export function TrendingSponsored({ items }: { items: TrendingItem[] }) {
       </div>
 
       <p className="mt-3 text-xs text-ink-400">
-        Sponsored placements. Paid visibility, not an editorial ranking.
+        This week&apos;s featured editorial picks across top categories. Refreshed every Monday.
       </p>
     </section>
   );
