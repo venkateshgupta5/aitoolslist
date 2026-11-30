@@ -1,5 +1,5 @@
 /**
- * CLI for the fortnightly discovery agent (PRD §10).
+ * CLI for the weekly discovery agent (PRD §10).
  *
  *   npm run agent                      → get this edition's tool (writes needs_review)
  *   npm run agent -- --dry-run         → research + rank, no DB writes

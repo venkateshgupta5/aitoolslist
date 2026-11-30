@@ -17,7 +17,7 @@ export default function EditorialPolicyPage() {
     >
       <PolicySection heading="Paid listings never buy editorial coverage">
         <p>
-          Editorial picks (our fortnightly category winners) are selected on a
+          Editorial picks (our weekly category winners) are selected on a
           transparent scoring methodology, never on payment. A{" "}
           <span className="font-semibold">$199 Sponsored listing</span> gives you a
           quality product page; it <span className="font-semibold">never</span> makes

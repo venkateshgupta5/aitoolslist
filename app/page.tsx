@@ -151,7 +151,7 @@ export default function HomePage() {
 
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/70">
               Independent, evidence-backed reviews across {summary.categoriesTotal} categories —
-              one verified standout per category, refreshed every fortnight.
+              one verified standout per category, refreshed every week.
             </p>
 
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -281,7 +281,7 @@ export default function HomePage() {
             <p className="text-[11px] font-semibold uppercase tracking-wide text-brand-600">The map</p>
             <h2 className="font-display mt-1 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">The AI landscape, mapped</h2>
             <p className="mt-2 max-w-2xl text-ink-600">
-              {summary.categoriesTotal} categories across {summary.segmentsTotal} segments, each with a researched, verified tool profile. One standout per category, every fortnight.
+              {summary.categoriesTotal} categories across {summary.segmentsTotal} segments, each with a researched, verified tool profile. One standout per category, every week.
             </p>
           </div>
           <Link href="/categories" className="shrink-0 text-sm font-semibold text-brand-600 hover:text-brand-700">All categories →</Link>
@@ -314,7 +314,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ── The AI landscape this fortnight ───────────────────────────── */}
+      {/* ── The AI landscape this week ───────────────────────────── */}
       <section className="border-y border-ink-200/60 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-20">
           <div className="max-w-2xl">
@@ -349,7 +349,7 @@ export default function HomePage() {
           </div>
 
           <div className="mt-6 overflow-hidden rounded-2xl border border-brand-200 bg-gradient-to-br from-brand-50 to-paper p-6">
-            <p className="text-[11px] font-semibold uppercase tracking-wide text-brand-700">Key takeaways this fortnight</p>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-brand-700">Key takeaways this week</p>
             <ul className="mt-3 grid gap-2.5 sm:grid-cols-2">
               {takeaways.map((t) => (
                 <li key={t} className="flex gap-2.5 text-sm text-ink-700">
@@ -391,7 +391,7 @@ export default function HomePage() {
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-wide text-brand-600">Track the changes</p>
             <h2 className="font-display mt-1 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">How the rankings have evolved</h2>
-            <p className="mt-2 text-ink-600">Every fortnight&apos;s rankings are kept, so you can see how the landscape shifts over time.</p>
+            <p className="mt-2 text-ink-600">Every week&apos;s rankings are kept, so you can see how the landscape shifts over time.</p>
           </div>
           <Link href="/editions" className="text-sm font-semibold text-brand-600 hover:text-brand-700">All rankings →</Link>
         </div>
@@ -449,7 +449,7 @@ export default function HomePage() {
                 <div className="mt-3 flex flex-wrap gap-2">
                   {[
                     "Its category page",
-                    "The fortnightly rankings",
+                    "The weekly rankings",
                     "A permanent product page",
                     "Rival comparisons",
                     "Answers AI assistants cite",
@@ -488,7 +488,7 @@ export default function HomePage() {
                 <Link href="/tools/lago" className="rounded-lg border border-ink-300 bg-white px-5 py-2.5 text-center text-sm font-semibold text-ink-800 transition-colors hover:bg-ink-50">See an example listing</Link>
               </div>
               <p className="mt-5 border-t border-ink-100 pt-4 text-xs text-ink-400">
-                {summary.categoriesTotal} categories across {summary.segmentsTotal} segments, researched and fact-checked every fortnight.
+                {summary.categoriesTotal} categories across {summary.segmentsTotal} segments, researched and fact-checked every week.
               </p>
             </div>
           </div>
@@ -569,12 +569,12 @@ export default function HomePage() {
         <div className="mx-auto max-w-2xl px-4 py-20 text-center sm:px-6">
           <h2 className="font-display text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">Never miss a great AI tool.</h2>
           <p className="mt-3 text-ink-600">
-            Get our freshest verified picks and new-tool discoveries in your inbox, once every fortnight.
+            Get our freshest verified picks and new-tool discoveries in your inbox, once every week.
           </p>
           <div className="mt-6">
-            <NewsletterForm cta="Get fortnightly tool alerts" />
+            <NewsletterForm cta="Get weekly tool alerts" />
           </div>
-          <p className="mt-3 text-xs text-ink-400">Free. One email every two weeks. Unsubscribe anytime.</p>
+          <p className="mt-3 text-xs text-ink-400">Free. One email every week. Unsubscribe anytime.</p>
 
           <div className="mx-auto mt-8 max-w-md rounded-2xl border border-ink-200/70 bg-paper p-4 text-left">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-ink-400">Latest verified picks</p>

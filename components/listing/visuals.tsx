@@ -152,7 +152,7 @@ export function NewsletterMock() {
     <div className="rounded-2xl border border-ink-200/80 bg-white p-5 card-ring">
       <div className="flex items-center justify-between border-b border-ink-100 pb-3">
         <p className="text-sm font-bold text-ink-900">The aitoolslist.ai briefing</p>
-        <span className="text-[10px] text-ink-400">Fortnightly</span>
+        <span className="text-[10px] text-ink-400">Weekly</span>
       </div>
       <p className="mt-3 text-[11px] font-semibold uppercase tracking-wide text-brand-600">Featured this edition</p>
       <div className="mt-2 rounded-xl border-2 border-brand-300 bg-brand-50/60 p-3">

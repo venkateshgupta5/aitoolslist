@@ -93,7 +93,7 @@ export default function OpengraphImage() {
           <span style={{ margin: "0 18px", color: "#008bdc" }}>•</span>
           <span>Evidence-backed</span>
           <span style={{ margin: "0 18px", color: "#008bdc" }}>•</span>
-          <span>Updated every fortnight</span>
+          <span>Updated every week</span>
         </div>
       </div>
     ),

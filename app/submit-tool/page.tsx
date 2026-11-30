@@ -101,7 +101,7 @@ const benefits: {
     title: "Featured to an audience hunting for new tools",
     body: "Put your product in front of our newsletter readers: AI builders, founders and buyers actively discovering and adopting new tools.",
     points: [
-      "Featured in our fortnightly newsletter",
+      "Featured in our weekly newsletter",
       "Reach enthusiasts, professionals and potential buyers",
       "Drive extra discovery, referral traffic and sign-ups",
     ],

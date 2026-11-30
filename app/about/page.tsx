@@ -36,15 +36,15 @@ export default function AboutPage() {
         unfiltered AI tools directory. We help you find the right AI tool through
         the quality of our selection, the credibility of our research and the
         usefulness of the product information, independently verified and updated
-        every fortnight.
+        every week.
       </p>
 
       <div className="mt-10 space-y-6 text-[15px] leading-relaxed text-ink-700">
         <p>
-          Every fortnight we research standout AI tools across our taxonomy of 62
+          Every week we research standout AI tools across our taxonomy of 62
           categories in 7 segments, publishing one pick per category where the
-          evidence supports it. We run two editions a month, covering the 1st–15th
-          and the 16th–end of month. Each selection is researched against credible
+          evidence supports it. We publish a new edition every week, each Monday
+          (covering Monday–Sunday). Each selection is researched against credible
           sources, independently fact-checked, and approved by a human editor
           before it is published.
         </p>

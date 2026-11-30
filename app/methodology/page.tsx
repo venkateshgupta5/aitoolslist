@@ -118,9 +118,9 @@ export default function MethodologyPage() {
       <section className="mt-10">
         <h2 className="font-display text-xl font-semibold tracking-tight text-ink-900">5. Publishing cadence</h2>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-700">
-          We publish <strong>two editions a month</strong>, one on the 1st
-          (covering the 1st–15th) and one on the 16th (covering the 16th to the
-          end of the month). Each edition runs through the same pipeline:
+          We publish <strong>a new edition every week</strong>, each Monday
+          (covering Monday through Sunday). Each edition runs through the same
+          pipeline:
         </p>
         <ol className="mt-4 space-y-2.5">
           {cadence.map(([phase, activity]) => (
@@ -147,7 +147,7 @@ export default function MethodologyPage() {
       </section>
 
       <div className="mt-10 flex flex-wrap gap-3">
-        <Link href="/editions/2026-11-16" className="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
+        <Link href="/editions/2026-11-30" className="rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-700">
           See the current edition
         </Link>
         <Link href="/about" className="rounded-lg border border-ink-300 bg-white px-5 py-2.5 text-sm font-semibold text-ink-800 hover:bg-ink-50">

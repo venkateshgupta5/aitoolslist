@@ -12,7 +12,7 @@ function dateOr(value: string | null | undefined, fallback: Date): Date {
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   // The live catalogue refreshes with the current edition; use its end date so
-  // lastModified is stable within a fortnight rather than bumping every deploy.
+  // lastModified is stable within a week rather than bumping every deploy.
   const liveDate = dateOr(EDITION.periodEnd, now);
 
   const staticRoutes: MetadataRoute.Sitemap = [

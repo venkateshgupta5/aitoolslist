@@ -3,9 +3,9 @@ import Link from "next/link";
 import { allEditions } from "@/lib/content";
 
 export const metadata: Metadata = {
-  title: "AI tool rankings, every fortnight | aitoolslist.ai",
+  title: "AI tool rankings, every week | aitoolslist.ai",
   description:
-    "How our AI tool rankings have evolved, fortnight by fortnight. The latest verified picks plus the preserved archive of standout AI tools, August 2026 onward.",
+    "How our AI tool rankings have evolved, week by week. The latest verified picks plus the preserved archive of standout AI tools, August 2026 onward.",
   alternates: { canonical: "/editions" },
 };
 
@@ -23,11 +23,11 @@ export default function EditionsIndexPage() {
       </nav>
 
       <h1 className="mt-4 font-display text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">
-        AI tool rankings, every fortnight
+        AI tool rankings, every week
       </h1>
       <p className="mt-3 max-w-2xl text-ink-600">
-        We refresh our rankings twice a month, the 1st (1st–15th) and the 16th
-        (16th–end of month). The latest picks are fully researched and verified;
+        We refresh our rankings every week, each Monday (covering Monday–Sunday).
+        The latest picks are fully researched and verified;
         earlier ones are preserved so you can see how the landscape shifts over
         time.
       </p>

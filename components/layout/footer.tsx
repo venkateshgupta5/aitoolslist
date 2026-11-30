@@ -21,7 +21,7 @@ export function Footer() {
             </div>
             <p className="mt-4 max-w-xs text-sm leading-relaxed text-ink-500">
               Find the right AI tool. Independently researched, verified and
-              updated every fortnight.
+              updated every week.
             </p>
           </div>
 

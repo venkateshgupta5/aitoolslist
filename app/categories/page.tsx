@@ -65,7 +65,7 @@ export default function CategoriesPage() {
       <p className="mt-3 max-w-2xl text-ink-600">
         The full map of the AI landscape we track. Each edition researches and
         fact-checks standout tools across these categories, more coverage every
-        fortnight.
+        week.
       </p>
 
       <CategoriesBrowser segments={segmentNav} cards={cards} />

@@ -32,7 +32,7 @@ export async function generateMetadata({
   return {
     title: name,
     description: isCurrent
-      ? "The curated fortnightly edition: researched, fact-checked standout AI tools across our 60-category, 6-segment taxonomy, with one pick per category where the evidence supports it."
+      ? "The curated weekly edition: researched, fact-checked standout AI tools across our 62-category, 7-segment taxonomy, with one pick per category where the evidence supports it."
       : archive
         ? `Archive edition (${archive.label}): standout emerging AI tools, sourced from Hacker News and GitHub and fact-checked against their official sites.`
         : "Edition not found.",
@@ -91,13 +91,13 @@ export default async function EditionPage({
             {archive.name}
           </h1>
           <p className="mt-3 max-w-2xl text-ink-600">
-            {archive.picks.length} standout picks from this fortnight&apos;s window.
+            {archive.picks.length} standout picks from this week&apos;s window.
             Backfilled per our{" "}
             <Link href="/methodology" className="font-medium text-brand-600 hover:text-brand-700">
               research methodology
             </Link>
             : candidates sourced from Hacker News and GitHub within this
-            fortnight&apos;s window, then checked against each product&apos;s own
+            week&apos;s window, then checked against each product&apos;s own
             site or repository. Every pick carries a dated evidence link.
           </p>
           <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -134,7 +134,7 @@ function CurrentEdition() {
     <>
       <div className="mt-4 inline-flex items-center gap-2 rounded-full border border-ink-200 bg-white px-3 py-1 text-xs font-medium text-ink-600">
         <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-        Published · fortnightly edition · {EDITION.label}
+        Published · weekly edition · {EDITION.label}
       </div>
       <h1 className="mt-4 font-display text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">
         {EDITION.name}
@@ -144,7 +144,7 @@ function CurrentEdition() {
         taxonomy in {summary.segmentsTotal} segments. Every pick is researched and
         fact-checked before publication; where a specific claim (such as pricing)
         isn&apos;t independently confirmed, we label it rather than guess. We publish
-        two editions a month, the 1st (1st–15th) and the 16th (16th–end of month).
+        a new edition every week, each Monday (covering Monday–Sunday).
         Historical editions are preserved and never overwritten.
       </p>
 

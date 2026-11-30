@@ -197,7 +197,7 @@ export default async function ProfilePage() {
             Browse editions →
           </p>
           <p className="mt-1 text-sm text-ink-500">
-            The latest fortnightly edition and the full archive.
+            The latest weekly edition and the full archive.
           </p>
         </Link>
         <Link

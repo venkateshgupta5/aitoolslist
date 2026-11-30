@@ -1,7 +1,7 @@
 /**
- * Fortnightly Discovery Agent trigger (PRD §10).
+ * Weekly Discovery Agent trigger (PRD §10).
  *
- * - GET  : used by Vercel Cron (1st & 16th, 00:00 UTC). Auth via Vercel’s
+ * - GET  : used by Vercel Cron (every Monday, 00:00 UTC). Auth via Vercel’s
  *          `Authorization: Bearer $CRON_SECRET` header.
  * - POST : manual/on-demand run. Auth via `x-agent-secret: $AGENT_SECRET`.
  *          Body/query: dryRun, publish, category.

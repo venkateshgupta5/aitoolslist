@@ -1,7 +1,7 @@
 /**
  * Publishing Agent (PRD §4). Upserts an edition's winners into Neon with full
  * audit trail (tools, tool_sources, tool_scores, fact_checks, weekly_winners).
- * Editions are fortnightly (1-15, 16-EOM); DB identifiers keep the weekly_ prefix.
+ * Editions are weekly (Monday–Sunday); DB identifiers keep the weekly_ prefix.
  * Idempotent per edition via unique (edition_id, category_id). Never overwrites
  * a different historical edition.
  */
@@ -23,7 +23,7 @@ export async function publishEdition(
 ): Promise<PublishResult> {
   if (!db) return { persisted: false, winnersWritten: 0, note: "no DATABASE_URL" };
 
-  // 1. Ensure the edition row (fortnightly) (status reflects approval state)
+  // 1. Ensure the edition row (status reflects approval state)
   await db
     .insert(schema.weeklyEditions)
     .values({

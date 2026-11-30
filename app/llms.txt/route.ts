@@ -22,14 +22,14 @@ export function GET() {
   lines.push(`> ${siteConfig.description}`);
   lines.push("");
   lines.push(
-    `${siteConfig.name} is an independent AI tool discovery and evaluation platform. It helps people find the right AI tool across ${categories.length} categories organised into ${segments.length} segments, with independently researched, verified profiles refreshed every fortnight. Every tool profile states what was verified, when it was last verified, and links to primary sources. Last updated: ${EDITION.label}.`,
+    `${siteConfig.name} is an independent AI tool discovery and evaluation platform. It helps people find the right AI tool across ${categories.length} categories organised into ${segments.length} segments, with independently researched, verified profiles refreshed every week. Every tool profile states what was verified, when it was last verified, and links to primary sources. Last updated: ${EDITION.label}.`,
   );
   lines.push("");
 
   lines.push("## Key pages");
   lines.push(`- [Home](${absoluteUrl("/")}): ${siteConfig.tagline}`);
   lines.push(`- [Categories](${absoluteUrl("/categories")}): All ${categories.length} AI tool categories we track.`);
-  lines.push(`- [Current edition](${absoluteUrl(`/editions/${EDITION.slug}`)}): ${EDITION.label}, this fortnight's researched picks.`);
+  lines.push(`- [Current edition](${absoluteUrl(`/editions/${EDITION.slug}`)}): ${EDITION.label}, this week's researched picks.`);
   lines.push(`- [Methodology](${absoluteUrl("/methodology")}): Sources, scoring, evidence standard and what "Verified" means.`);
   lines.push(`- [About](${absoluteUrl("/about")}): What ${siteConfig.name} is and how it stays independent.`);
   lines.push("");
@@ -52,7 +52,7 @@ export function GET() {
 
   if (archiveProducts.length > 0) {
     lines.push("## Past-edition tools");
-    lines.push("Standout tools from earlier fortnightly editions, each with a verified profile.");
+    lines.push("Standout tools from earlier weekly editions, each with a verified profile.");
     for (const p of archiveProducts) {
       const desc = p.shortDescription || p.tagline;
       lines.push(`- [${p.name}](${absoluteUrl(`/tools/${p.slug}`)}): ${desc}`);
