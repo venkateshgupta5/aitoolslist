@@ -2044,11 +2044,13 @@ function weeklyPick(s: WeeklyPickSpec): Product {
     pricing: s.pricing ?? pricingTBD,
     integrations: [],
     alternatives: s.alternatives ?? [],
-    selectionRationale: s.rationale,
+    // Overview carries the descriptive rationale; the selection note is a
+    // distinct, honest line so the page never repeats the same paragraph.
+    selectionRationale: `This week's discovery pick for ${categoryName}: a credible standout that has not been featured in a previous edition. The rationale and evidence are in the Overview and Research sections below.`,
     sources: s.sources.map((x) => ({ title: x.title, url: x.url, type: "research" })),
     lastVerified: "November 30, 2026",
     verification: "verified",
-    whyItMatters: s.rationale,
+    // whyItMatters intentionally omitted (would duplicate the Overview text).
     productType: `${categoryName} tool`,
     productStatus: "Featured this week",
   };
@@ -2925,83 +2927,83 @@ export interface LandscapeItem {
 
 export const landscape: LandscapeItem[] = [
   {
-    topic: "Compute",
-    headline: "NVIDIA's Vera Rubin reaches the cloud",
-    summary:
-      "At NVIDIA GTC Berlin, Google Cloud made A5X instances on the Vera Rubin NVL72 platform generally available, putting the newest accelerator generation into a hyperscaler as a shipping product.",
-    whyItMatters:
-      "Frontier-scale training compute is becoming a routine cloud purchase, not a bespoke build-out.",
-    source: {
-      title: "Google Cloud infrastructure at NVIDIA GTC Berlin 2026",
-      url: "https://cloud.google.com/blog/topics/ai-infrastructure/google-cloud-infrastructure-at-nvidia-gtc-berlin-2026",
-      type: "official",
-    },
-    href: "/tools/google-cloud-a5x-vera-rubin",
-  },
-  {
-    topic: "Agents",
-    headline: "Perplexity ships coordinated multi-agent runs",
-    summary:
-      "On Nov 17 Perplexity launched Multiagent: a lead agent splits a task across up to 16 model-diverse sub-agents and composes the results, inside its Comet platform.",
-    whyItMatters:
-      "Coordinated multi-agent execution moved from research demos into a consumer product.",
-    source: {
-      title: "Perplexity launches Multiagent (up to 16 agents)",
-      url: "https://pasqualepillitteri.it/en/news/35232/perplexity-launches-multiagent-up-to-16-ai-agents-working",
-      type: "news",
-    },
-    href: "/tools/perplexity-multiagent",
-  },
-  {
     topic: "Funding",
-    headline: "Isomorphic Labs raises $5B for AI drug design",
+    headline: "Sierra raises $1.75B at a $30B valuation",
     summary:
-      "The DeepMind spin-out closed an oversubscribed $5B Series C (Nov 17) to push AI-designed drug candidates toward clinical trials.",
+      "On Nov 23 Sierra, the enterprise conversational-agent company known for outcome-based pricing, announced $1.75B in new funding at a $30B valuation.",
     whyItMatters:
-      "Capital keeps concentrating in AI-for-science, but funding is a signal, not proof of clinical success.",
+      "Capital is concentrating in enterprise agents that bill on resolved outcomes rather than seats.",
     source: {
-      title: "Isomorphic Labs raises $5B (TechCrunch, Nov 17)",
-      url: "https://techcrunch.com/2026/11/17/isomorphic-labs-raises-5b-as-it-looks-to-take-drug-candidates-to-clinical-trials/",
+      title: "Sierra vs Decagon: enterprise AI customer service agents (2026)",
+      url: "https://resources.rework.com/tools/ai-agents/sierra-vs-decagon",
+      type: "analysis",
+    },
+    href: "/tools/sierra",
+  },
+  {
+    topic: "Commerce",
+    headline: "Daydream launches an autonomous AI shopping agent",
+    summary:
+      "On Nov 18 Daydream shipped an agent that searches 10,000+ brands and can discover, virtually try on and authorize purchases with participating retailers.",
+    whyItMatters:
+      "Shopping is moving from the search bar to an agent that transacts on the shopper's behalf.",
+    source: {
+      title: "Daydream launches AI personal shopping agent (Axios)",
+      url: "https://www.axios.com/2026/11/18/daydream-personal-shopping-agent-ai-assistant",
       type: "news",
     },
-    href: "/tools/isomorphic-labs",
+    href: "/tools/daydream",
+  },
+  {
+    topic: "Infrastructure",
+    headline: "Hammerspace tops the IO500 storage benchmark",
+    summary:
+      "On Nov 24 Hammerspace's standards-based (pNFS) parallel file system outpaced DDN, Dell, IBM and WEKA on the IO500 10-node Research list.",
+    whyItMatters:
+      "Open, standards-based storage is now competitive with proprietary systems at GPU-cluster scale.",
+    source: {
+      title: "Hammerspace outpaces DDN, Dell, IBM and WEKA on IO500 (Blocks & Files)",
+      url: "https://www.blocksandfiles.com/ai-ml/2026/11/24/hammerspace-outpaces-dell-ddn-ibm-and-weka-on-io500-10-node-research-list/5311907",
+      type: "news",
+    },
+    href: "/tools/hammerspace",
   },
   {
     topic: "Models",
-    headline: "Gemini 4 Neon tops the coding-agent index",
+    headline: "Open models keep closing the price-performance gap",
     summary:
-      "Google launched Gemini 4 Neon on Nov 18; running in its Antigravity CLI it took the top of the independent Artificial Analysis Coding Agent Index.",
+      "DeepSeek's V4 line delivers near-frontier reasoning and coding at a fraction of US-lab API prices, with fully public per-token pricing.",
     whyItMatters:
-      "The frontier of agentic coding keeps moving fast, benchmark leadership now changes edition to edition.",
+      "Cheap, open frontier models keep pressuring the economics of closed, premium APIs.",
     source: {
-      title: "AI models released in November 2026 (release tracker)",
-      url: "https://www.nocode.mba/ai-release-tracker/2026/11",
-      type: "analysis",
+      title: "DeepSeek API pricing (official docs)",
+      url: "https://api-docs.deepseek.com/quick_start/pricing",
+      type: "official",
     },
-    href: "/tools/google-antigravity",
+    href: "/tools/deepseek-v4",
   },
   {
     topic: "Open source",
-    headline: "Production vector databases harden",
+    headline: "Efficient open small models built for the edge",
     summary:
-      "Weaviate shipped Enterprise and Platform editions (v1.40) on Nov 18, adding shard self-recovery, deduplicated backups and namespaces for multi-tenant RAG.",
+      "IBM Granite 4.0 uses a hybrid Mamba/Transformer design to cut memory needs, shipping genuinely small Micro and Nano checkpoints for edge and agentic tool-calling under Apache 2.0.",
     whyItMatters:
-      "Open-source AI data infrastructure is maturing from libraries into production-grade managed platforms.",
+      "Small, open, efficient models are making on-device and agentic deployment practical.",
     source: {
-      title: "Weaviate advances vector database technology (Nov 18)",
-      url: "https://stockhouse.com/news/press-releases/2026/11/18/weaviate-advances-vector-database-technology-to-power-fast-growing-ai",
-      type: "press-release",
+      title: "Granite 4.0 (IBM official docs)",
+      url: "https://www.ibm.com/granite/docs/models/granite4-0",
+      type: "official",
     },
-    href: "/tools/weaviate",
+    href: "/tools/ibm-granite-4-0",
   },
 ];
 
 // Concise editorial observations (spec §14 "edition takeaways").
 export const takeaways: string[] = [
-  "Frontier-scale GPU compute is becoming a routine cloud purchase.",
-  "Multi-agent coordination moved from research demos into consumer products.",
-  "Capital keeps concentrating in AI-for-science, funding is context, not proof.",
-  "Open-source infra (vector DBs, LLMOps) is hardening for production.",
+  "Enterprise agents are raising mega-rounds on outcome-based pricing.",
+  "Shopping and other consumer tasks are shifting to agents that transact for you.",
+  "Open, standards-based infrastructure is matching proprietary systems at scale.",
+  "Cheap open frontier and small models keep pressuring premium closed APIs.",
 ];
 
 // ── Historical archive editions (Aug 1 – Nov 15, 2026) ───────────────────────

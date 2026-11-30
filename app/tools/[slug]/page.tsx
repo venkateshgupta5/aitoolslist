@@ -113,14 +113,19 @@ export default async function ProductPage({
   const hasBenchmarks = (product.benchmarks?.length ?? 0) > 0;
   const hasAnalysis = (product.strengths?.length ?? 0) > 0 || (product.limitations?.length ?? 0) > 0;
   const hasCompare = (product.compare?.length ?? 0) > 0;
+  const hasFeatures = product.features.length > 0;
+  const hasIntegrations = product.integrations.length > 0;
+  const hasCapabilities = hasFeatures || hasIntegrations;
+  const hasUseCases =
+    product.useCases.length > 0 || !!product.whoShouldUse || !!product.notSuitableWhen;
 
   const sections: NavSection[] = [
     { id: "specs", label: "At a glance" },
     { id: "overview", label: "Overview" },
-    { id: "features", label: "Capabilities" },
+    ...(hasCapabilities ? [{ id: "features", label: "Capabilities" }] : []),
     { id: "pricing", label: "Pricing" },
     ...(hasBenchmarks ? [{ id: "benchmarks", label: "Benchmarks" }] : []),
-    { id: "usecases", label: "Use cases" },
+    ...(hasUseCases ? [{ id: "usecases", label: "Use cases" }] : []),
     ...(hasAnalysis ? [{ id: "analysis", label: "Analysis" }] : []),
     ...(hasCompare ? [{ id: "alternatives", label: "Alternatives" }] : []),
     { id: "weekly", label: "This edition" },
@@ -279,20 +284,26 @@ export default async function ProductPage({
           <Section id="how" title="How it works">{product.howItWorks}</Section>
 
           {/* Capabilities */}
-          <Section id="features" title="Key capabilities">
-            <ul className="space-y-1.5">
-              {product.features.map((f) => (
-                <li key={f} className="flex gap-2">
-                  <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />
-                  <span>{f}</span>
-                </li>
-              ))}
-            </ul>
-            <div className="mt-4">
-              <p className="text-sm font-semibold text-ink-700">Integrations</p>
-              <div className="mt-2"><Chips items={product.integrations} /></div>
-            </div>
-          </Section>
+          {hasCapabilities && (
+            <Section id="features" title="Key capabilities">
+              {hasFeatures && (
+                <ul className="space-y-1.5">
+                  {product.features.map((f) => (
+                    <li key={f} className="flex gap-2">
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand-500" />
+                      <span>{f}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {hasIntegrations && (
+                <div className={hasFeatures ? "mt-4" : ""}>
+                  <p className="text-sm font-semibold text-ink-700">Integrations</p>
+                  <div className="mt-2"><Chips items={product.integrations} /></div>
+                </div>
+              )}
+            </Section>
+          )}
 
           {/* Pricing */}
           <Section id="pricing" title="Pricing & plans">
@@ -326,7 +337,9 @@ export default async function ProductPage({
           )}
 
           {/* Use cases */}
+          {hasUseCases && (
           <Section id="usecases" title="Use cases">
+            {product.useCases.length > 0 && (
             <ul className="space-y-1.5">
               {product.useCases.map((u) => (
                 <li key={u} className="flex gap-2">
@@ -335,6 +348,7 @@ export default async function ProductPage({
                 </li>
               ))}
             </ul>
+            )}
             {(product.whoShouldUse || product.notSuitableWhen) && (
               <div className="mt-5 grid gap-4 sm:grid-cols-2">
                 {product.whoShouldUse && (
@@ -356,6 +370,7 @@ export default async function ProductPage({
               </div>
             )}
           </Section>
+          )}
 
           {/* Strengths & limitations, editorial analysis */}
           {hasAnalysis && (
