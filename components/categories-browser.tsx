@@ -35,31 +35,6 @@ const accentHex: Record<string, string> = {
   "bg-purple-600": "#9333ea",
 };
 
-function StatusBadge({ status }: { status: CatCard["status"] }) {
-  if (status === "verified") {
-    return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700 ring-1 ring-inset ring-emerald-600/15">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-          <path d="M20 6 9 17l-5-5" />
-        </svg>
-        Verified
-      </span>
-    );
-  }
-  if (status === "preview") {
-    return (
-      <span className="inline-flex items-center gap-1 rounded-full bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700 ring-1 ring-inset ring-brand-600/15">
-        Preview
-      </span>
-    );
-  }
-  return (
-    <span className="inline-flex items-center gap-1 rounded-full bg-ink-50 px-2.5 py-1 text-xs font-semibold text-ink-500 ring-1 ring-inset ring-ink-200">
-      Coming soon
-    </span>
-  );
-}
-
 export function CategoriesBrowser({
   segments,
   cards,
@@ -219,7 +194,7 @@ export function CategoriesBrowser({
           </div>
         )}
 
-        <div className="mt-5 grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+        <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2 xl:grid-cols-3">
           {visible.map((c) => {
             const hex = accentHex[c.accentClass] ?? "#2563eb";
             return (
@@ -227,83 +202,85 @@ export function CategoriesBrowser({
                 key={c.categorySlug}
                 id={`cat-card-${c.categorySlug}`}
                 href={`/categories/${c.categorySlug}`}
-                className={`group flex flex-col overflow-hidden rounded-2xl border bg-white card-ring transition-all duration-300 hover:-translate-y-1 hover:border-brand-300 hover:shadow-lg ${
+                className={`group relative flex flex-col rounded-xl border bg-white p-4 card-ring transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-300 hover:shadow-md ${
                   flash === c.categorySlug
                     ? "border-brand-400 ring-2 ring-brand-500/30"
                     : "border-ink-200/80"
                 }`}
               >
-                {/* Thumbnail */}
-                <div
-                  className="relative flex h-36 items-center justify-center overflow-hidden"
-                  style={{
-                    background: `linear-gradient(135deg, color-mix(in srgb, ${hex} 16%, white), color-mix(in srgb, ${hex} 6%, white))`,
-                  }}
-                >
-                  {/* soft glow + faint category watermark (illustration feel) */}
-                  <span
-                    className="pointer-events-none absolute -left-8 -top-8 h-24 w-24 rounded-full opacity-25 blur-2xl"
-                    style={{ background: hex }}
-                    aria-hidden
-                  />
-                  <span
-                    className="pointer-events-none absolute -bottom-4 -right-3 opacity-[0.12]"
-                    style={{ color: hex }}
-                    aria-hidden
-                  >
-                    <CategoryIcon slug={c.categorySlug} className="h-28 w-28" />
+                {/* Status indicator (corner) */}
+                {c.status === "verified" ? (
+                  <span title="Verified pick" aria-label="Verified pick" className="absolute right-3 top-3 text-emerald-600">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+                      <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.1 14.3-3.7-3.7 1.4-1.4 2.3 2.3 4.8-4.8 1.4 1.4-6.2 6.2Z" />
+                    </svg>
                   </span>
+                ) : c.status === "preview" ? (
+                  <span title="Preview pick" aria-label="Preview pick" className="absolute right-3.5 top-4 h-1.5 w-1.5 rounded-full bg-brand-400" />
+                ) : null}
 
-                  {/* single clean app-icon chip */}
-                  <span className="relative flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl bg-white p-2.5 shadow-md ring-1 ring-ink-200/70">
+                {/* Header: compact logo + title */}
+                <div className="flex items-start gap-3 pr-5">
+                  <span
+                    className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-lg p-1.5 ring-1 ring-ink-200/70"
+                    style={{ background: `color-mix(in srgb, ${hex} 7%, white)` }}
+                  >
                     {c.toolLogo ? (
                       <Image
                         src={c.toolLogo}
                         alt={`${c.toolName ?? c.categoryName} logo`}
-                        width={96}
-                        height={96}
+                        width={80}
+                        height={80}
                         className="h-full w-full object-contain"
                       />
                     ) : (
                       <span
-                        className="flex h-full w-full items-center justify-center rounded-xl text-white"
+                        className="flex h-full w-full items-center justify-center rounded-md text-white"
                         style={{ background: hex }}
                       >
-                        <CategoryIcon slug={c.categorySlug} className="h-6 w-6" />
+                        <CategoryIcon slug={c.categorySlug} className="h-5 w-5" />
                       </span>
                     )}
                   </span>
+
+                  <div className="min-w-0 flex-1">
+                    <h3 className="line-clamp-2 text-[15px] font-semibold leading-snug text-ink-900 group-hover:text-brand-700">
+                      {c.categoryName}
+                    </h3>
+                    <p className="mt-1 line-clamp-1 text-[13px] leading-relaxed text-ink-500">
+                      {c.coverage}
+                    </p>
+                  </div>
                 </div>
 
-                {/* Body */}
-                <div className="flex flex-1 flex-col p-5">
-                  <StatusBadge status={c.status} />
-                  <h3 className="font-display mt-3 text-base font-bold leading-snug text-ink-900 group-hover:text-brand-700">
-                    {c.categoryName}
-                  </h3>
-                  <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-ink-500">
-                    {c.coverage}
-                  </p>
-                  <p className="mt-3 text-sm text-ink-500">
+                {/* Footer: top pick + arrow */}
+                <div className="mt-auto flex items-center justify-between gap-2 border-t border-ink-100 pt-3">
+                  <span className="min-w-0 truncate text-xs text-ink-500">
                     {c.toolName ? (
                       <>
                         Top pick{" "}
                         <span className="font-semibold text-ink-800">{c.toolName}</span>
                       </>
+                    ) : c.status === "preview" ? (
+                      <span className="font-medium text-brand-600">Preview pick</span>
                     ) : (
                       <span className="text-ink-400">Pick coming soon</span>
                     )}
-                  </p>
-                </div>
-
-                {/* Footer */}
-                <div className="border-t border-ink-100 px-5 py-3.5">
-                  <span className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 group-hover:text-brand-700">
-                    Know more
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="transition-transform group-hover:translate-x-0.5" aria-hidden>
-                      <path d="m9 18 6-6-6-6" />
-                    </svg>
                   </span>
+                  <svg
+                    width="15"
+                    height="15"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.4"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="shrink-0 text-ink-300 transition-all group-hover:translate-x-0.5 group-hover:text-brand-600"
+                    aria-hidden
+                  >
+                    <path d="m9 18 6-6-6-6" />
+                  </svg>
                 </div>
               </Link>
             );
