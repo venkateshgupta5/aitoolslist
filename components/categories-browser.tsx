@@ -99,9 +99,9 @@ export function CategoriesBrowser({
   };
 
   return (
-    <div ref={rootRef} className="mt-10 grid gap-8 lg:grid-cols-[256px_1fr]">
+    <div ref={rootRef} className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-[256px_minmax(0,1fr)]">
       {/* ── Sidebar ─────────────────────────────────────────────── */}
-      <aside className="lg:sticky lg:top-20 lg:self-start">
+      <aside className="min-w-0 lg:sticky lg:top-20 lg:self-start">
         <h2 className="px-3 text-lg font-bold tracking-tight text-ink-900">
           Categories
         </h2>
@@ -167,7 +167,7 @@ export function CategoriesBrowser({
       </aside>
 
       {/* ── Main: card grid ─────────────────────────────────────── */}
-      <div>
+      <div className="min-w-0">
         <div className="flex items-baseline gap-2">
           <h2 className="text-xl font-bold tracking-tight text-ink-900 sm:text-2xl">
             {activeNav.slug === "all" ? "All AI categories" : activeNav.name}
