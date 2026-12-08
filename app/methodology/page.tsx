@@ -106,8 +106,8 @@ export default function MethodologyPage() {
       <section className="mt-10">
         <h2 className="font-display text-xl font-semibold tracking-tight text-ink-900">4. What &ldquo;Verified&rdquo; means</h2>
         <p className="mt-3 text-[15px] leading-relaxed text-ink-700">
-          A <span className="font-semibold text-emerald-700">Verified</span> badge
-          means a pick has been editorially approved with dated supporting
+          When we describe a pick as <span className="font-semibold text-ink-900">verified</span>,
+          it means the pick has been editorially approved with dated supporting
           evidence attached. It does <em>not</em> mean every claim has been
           independently audited, each product page shows a claim-level
           verification table (Confirmed / Cross-checked / Unverified /

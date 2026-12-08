@@ -16,19 +16,21 @@ export function VerificationBadge({
   status: VerificationStatus;
   className?: string;
 }) {
+  // The "Verified" pill was removed site-wide per product decision; verified
+  // picks show no status chip (other states still render their label).
+  if (status === "verified") return null;
+
   return (
     <span
       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-medium ring-1 ring-inset ${styles[status]} ${className}`}
     >
       <span
         className={`h-1.5 w-1.5 rounded-full ${
-          status === "verified"
-            ? "bg-emerald-500"
-            : status === "researched"
-              ? "bg-brand-500"
-              : status === "preview"
-                ? "bg-amber-500"
-                : "bg-ink-400"
+          status === "researched"
+            ? "bg-brand-500"
+            : status === "preview"
+              ? "bg-amber-500"
+              : "bg-ink-400"
         }`}
       />
       {verificationLabel[status]}

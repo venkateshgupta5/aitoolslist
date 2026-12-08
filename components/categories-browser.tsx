@@ -208,14 +208,9 @@ export function CategoriesBrowser({
                     : "border-ink-200/80"
                 }`}
               >
-                {/* Status indicator (corner) */}
-                {c.status === "verified" ? (
-                  <span title="Verified pick" aria-label="Verified pick" className="absolute right-3 top-3 text-emerald-600">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-                      <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm-1.1 14.3-3.7-3.7 1.4-1.4 2.3 2.3 4.8-4.8 1.4 1.4-6.2 6.2Z" />
-                    </svg>
-                  </span>
-                ) : c.status === "preview" ? (
+                {/* Status indicator (corner) — the "Verified" marker was removed
+                    site-wide; preview picks still carry a subtle dot. */}
+                {c.status === "preview" ? (
                   <span title="Preview pick" aria-label="Preview pick" className="absolute right-3.5 top-4 h-1.5 w-1.5 rounded-full bg-brand-400" />
                 ) : null}
 
