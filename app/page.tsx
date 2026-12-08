@@ -149,11 +149,6 @@ export default function HomePage() {
               <span className="text-brand-400">right one.</span>
             </h1>
 
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/70">
-              Independent, evidence-backed reviews across {summary.categoriesTotal} categories —
-              one verified standout per category, refreshed every week.
-            </p>
-
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link
                 href="/categories"

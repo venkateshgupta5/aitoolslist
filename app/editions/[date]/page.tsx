@@ -13,6 +13,10 @@ import { PickCard } from "@/components/pick-card";
 import { ArchivePickCard } from "@/components/archive-pick-card";
 import { absoluteUrl } from "@/lib/site";
 
+// Only the current edition and the editions still in `archiveEditions` resolve;
+// any other date (e.g. removed historical editions) returns a real 404.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return [
     { date: EDITION.slug },
