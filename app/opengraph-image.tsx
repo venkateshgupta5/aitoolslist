@@ -35,13 +35,12 @@ export default function OpengraphImage() {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: "24px",
-              fontWeight: 700,
-              color: "#ffffff",
               marginRight: "16px",
             }}
           >
-            ai
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff">
+              <path d="M12 1.5 L14.3 9.7 L22.5 12 L14.3 14.3 L12 22.5 L9.7 14.3 L1.5 12 L9.7 9.7 Z" />
+            </svg>
           </div>
           <div style={{ display: "flex", fontSize: "32px", fontWeight: 700 }}>
             <span>aitoolslist</span>

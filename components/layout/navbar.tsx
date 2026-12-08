@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useSession } from "next-auth/react";
+import { BrandGlyph } from "@/components/brand-glyph";
 
 const navLinks = [
   { href: "/#this-week", label: "Discover" },
@@ -53,8 +54,8 @@ export function Navbar() {
     <header className="border-b border-ink-200/70 bg-ink-50/80 backdrop-blur supports-[backdrop-filter]:bg-ink-50/70">
       <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
         <Link href="/" className="flex items-center gap-2 shrink-0">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white">
-            ai
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white">
+            <BrandGlyph className="h-[18px] w-[18px]" />
           </span>
           <span className="text-[15px] font-bold tracking-tight text-ink-900">
             aitoolslist<span className="text-brand-600">.ai</span>

@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-// iOS/macOS home-screen & bookmark icon: brand "ai" mark on coral.
+// iOS/macOS home-screen & bookmark icon: brand north-star / compass mark on brand blue.
 export default function AppleIcon() {
   return new ImageResponse(
     (
@@ -15,15 +15,11 @@ export default function AppleIcon() {
           alignItems: "center",
           justifyContent: "center",
           backgroundColor: "#008bdc",
-          color: "#ffffff",
-          fontSize: 92,
-          fontWeight: 700,
-          letterSpacing: "-0.04em",
-          fontFamily: "sans-serif",
-          paddingBottom: 6,
         }}
       >
-        ai
+        <svg width="104" height="104" viewBox="0 0 24 24" fill="#ffffff">
+          <path d="M12 1.5 L14.3 9.7 L22.5 12 L14.3 14.3 L12 22.5 L9.7 14.3 L1.5 12 L9.7 9.7 Z" />
+        </svg>
       </div>
     ),
     { ...size },

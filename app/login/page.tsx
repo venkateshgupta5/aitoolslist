@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { signIn, auth } from "@/auth";
 import { SignOutButton } from "@/components/auth/sign-out-button";
+import { BrandGlyph } from "@/components/brand-glyph";
 
 export const metadata: Metadata = {
   title: "Sign in",
@@ -14,8 +15,8 @@ export default async function LoginPage() {
 
   return (
     <div className="mx-auto flex max-w-md flex-col items-center px-4 py-20 text-center sm:px-6">
-      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-lg font-bold text-white">
-        ai
+      <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-600 text-white">
+        <BrandGlyph className="h-7 w-7" />
       </span>
 
       {user ? (

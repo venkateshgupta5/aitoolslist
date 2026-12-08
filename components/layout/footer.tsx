@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { siteConfig } from "@/lib/site";
 import { segments, categories } from "@/lib/content";
+import { BrandGlyph } from "@/components/brand-glyph";
 
 export function Footer() {
   const segs = [...segments].sort((a, b) => a.order - b.order);
@@ -12,8 +13,8 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
             <div className="flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-sm font-bold text-white">
-                ai
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand-600 text-white">
+                <BrandGlyph className="h-[18px] w-[18px]" />
               </span>
               <span className="text-[15px] font-bold tracking-tight text-ink-900">
                 aitoolslist<span className="text-brand-600">.ai</span>
