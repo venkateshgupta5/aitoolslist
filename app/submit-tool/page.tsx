@@ -109,6 +109,24 @@ const benefits: {
   },
 ];
 
+// Condensed value list shown right next to the form (so buyers see what they
+// get at the moment of decision, not only after scrolling the full benefits).
+const included: string[] = [
+  "A sponsored card in the homepage “Trending now” strip",
+  "A dedicated product page on our verified-pick template",
+  "Top placement at the head of your category",
+  "A high-quality, contextual backlink that compounds",
+  "Built to be found & cited by ChatGPT, Claude, Perplexity & Gemini",
+  "A feature in our weekly new-tools newsletter",
+];
+
+const trustChips: string[] = [
+  "One-time · no subscription",
+  "Full refund if not approved",
+  "Permanent listing",
+  "Human review in 3 business days",
+];
+
 const terms = [
   ["Price", `One-time ${PRICE} (USD). No subscription, no renewal fees.`],
   ["Listing duration", "Permanent, stays live for as long as aitoolslist.ai operates and your product is active."],
@@ -136,39 +154,103 @@ export default async function SubmitToolPage() {
     <div className="pb-4">
       <ListingPageView />
 
-      {/* ── HERO (no price) ─────────────────────────────────────────── */}
-      <section className="hero-dark relative overflow-hidden">
+      {/* ── HERO + APPLY (value on the left, form on the right) ───────── */}
+      <section id="apply" className="hero-dark relative scroll-mt-20 overflow-hidden">
         <div className="pointer-events-none absolute inset-0 hero-grid-lines" aria-hidden />
         <div className="glow-orb pointer-events-none absolute -left-24 -top-24 h-80 w-80 bg-brand-500/40" aria-hidden />
-        <div className="relative mx-auto max-w-3xl px-4 py-10 text-center sm:px-6 sm:py-12">
-          <h1 className="font-display text-balance text-2xl font-semibold leading-tight tracking-tight text-white sm:text-[2rem]">
-            Building is easy. Distribution is the{" "}
-            <span className="italic text-brand-400">hard part.</span>
-          </h1>
+        <div className="relative mx-auto grid max-w-6xl items-start gap-10 px-4 py-12 sm:px-6 sm:py-16 lg:grid-cols-[1fr_0.92fr] lg:gap-14">
+          {/* LEFT: the pitch + what you get */}
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-brand-400">List your product</p>
+            <h1 className="font-display mt-2 text-balance text-3xl font-semibold leading-[1.1] tracking-tight text-white sm:text-[2.6rem]">
+              Building is easy. Distribution is the{" "}
+              <span className="italic text-brand-400">hard part.</span>
+            </h1>
+            <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-white/65">
+              Get in front of high-intent buyers, strengthen your search visibility, and get
+              discovered and cited by AI search engines and LLMs — from one permanent listing.
+            </p>
 
-          <p className="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed text-white/65">
-            Reach high-intent buyers, improve your search visibility, and get discovered by
-            AI search engines and LLMs.
-          </p>
+            <ul className="mt-7 space-y-3">
+              {included.map((item) => (
+                <li key={item} className="flex items-start gap-3 text-[15px] text-white/85">
+                  <svg className="mt-0.5 h-5 w-5 shrink-0 text-brand-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  {item}
+                </li>
+              ))}
+            </ul>
 
-          <div className="mt-5 flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <GateCta
-              where="hero"
-              className="rounded-xl bg-brand-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-500/30 transition-colors hover:bg-brand-400"
-            >
-              List your product →
-            </GateCta>
-            <a
-              href="#benefits"
-              className="rounded-xl border border-white/20 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur transition-colors hover:bg-white/10"
-            >
-              See what&apos;s included
-            </a>
+            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2">
+              <span className="font-display text-2xl font-semibold text-white">{PRICE}</span>
+              {trustChips.map((c) => (
+                <span key={c} className="inline-flex items-center gap-1.5 text-xs text-white/60">
+                  <span className="h-1.5 w-1.5 rounded-full bg-brand-400" />
+                  {c}
+                </span>
+              ))}
+            </div>
+
+            <p className="mt-6 text-sm text-white/45">
+              Want the detail first?{" "}
+              <a href="#benefits" className="font-medium text-white/80 underline-offset-4 hover:text-white hover:underline">See everything included ↓</a>
+              {"  ·  "}
+              <Link href="/tools/weaviate" className="font-medium text-white/80 underline-offset-4 hover:text-white hover:underline">See an example listing →</Link>
+            </p>
           </div>
 
-          <p className="mt-4 text-xs text-white/45">
-            One-time fee · refunded if not approved · permanent listing
-          </p>
+          {/* RIGHT: the form (signed in) or the sign-in gate */}
+          <div className="rounded-2xl border border-ink-200/70 bg-white p-6 shadow-2xl shadow-black/30 sm:p-7">
+            {user ? (
+              <>
+                <h2 className="font-display text-xl font-semibold tracking-tight text-ink-900">
+                  Submit your product
+                </h2>
+                <p className="mt-1 text-sm text-ink-500">
+                  Takes ~2 minutes · signed in as {user.email}
+                </p>
+                <div className="mt-5">
+                  <ListingForm
+                    categories={categories}
+                    defaultName={user.name ?? ""}
+                    defaultEmail={user.email ?? ""}
+                    price={PRICE}
+                  />
+                </div>
+              </>
+            ) : (
+              <div className="text-center">
+                <h2 className="font-display text-xl font-semibold tracking-tight text-ink-900">
+                  Start your listing
+                </h2>
+                <p className="mx-auto mt-2 max-w-sm text-sm text-ink-600">
+                  Sign in to prefill your details, keep your submission secure, and edit it later.
+                  No charge until you reach checkout — full refund if we can&apos;t approve it.
+                </p>
+                <form
+                  action={async () => {
+                    "use server";
+                    await signIn("google", { redirectTo: "/submit-tool#apply" });
+                  }}
+                  className="mt-5"
+                >
+                  <button className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand-600 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700">
+                    <svg className="h-4 w-4" viewBox="0 0 24 24" aria-hidden>
+                      <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.9 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.3 6.1 29.4 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.3-.4-3.5z" />
+                      <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.3 6.1 29.4 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
+                      <path fill="#4CAF50" d="M24 44c5.2 0 10-2 13.6-5.2l-6.3-5.3C29.2 35 26.7 36 24 36c-5.3 0-9.7-3.1-11.3-7.9l-6.5 5C9.6 39.6 16.2 44 24 44z" />
+                      <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.1-4 5.5l6.3 5.3C41.9 36 44 30.5 44 24c0-1.3-.1-2.3-.4-3.5z" />
+                    </svg>
+                    Continue with Google
+                  </button>
+                </form>
+                <p className="mt-4 text-xs text-ink-400">
+                  We only use this to secure your submission and send your listing URL.
+                </p>
+              </div>
+            )}
+          </div>
         </div>
       </section>
 
@@ -275,43 +357,6 @@ export default async function SubmitToolPage() {
             </li>
           ))}
         </ol>
-      </section>
-
-      {/* ── APPLY (gated behind sign-in) ────────────────────────────── */}
-      <section id="apply" className="scroll-mt-20 border-t border-ink-200/70 bg-white">
-        <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-          <h2 className="font-display text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">Submit your product</h2>
-          {user ? (
-            <>
-              <p className="mt-2 text-ink-600">
-                Signed in as {user.email}. Tell us about your product, we&apos;ll review and reply
-                within 3 business days.
-              </p>
-              <div className="mt-8 rounded-2xl border border-ink-200/80 bg-ink-50 p-6 sm:p-8">
-                <ListingForm categories={categories} />
-              </div>
-            </>
-          ) : (
-            <div className="mt-8 rounded-2xl border border-ink-200/80 bg-ink-50 p-8 text-center sm:p-10">
-              <h3 className="font-display text-lg font-semibold text-ink-900">Sign in to list your product</h3>
-              <p className="mx-auto mt-2 max-w-md text-sm text-ink-600">
-                A quick sign-in keeps your submission secure and lets you edit it later. Fully
-                refunded if we can&apos;t approve it.
-              </p>
-              <form
-                action={async () => {
-                  "use server";
-                  await signIn("google", { redirectTo: "/submit-tool#apply" });
-                }}
-                className="mt-6"
-              >
-                <button className="inline-flex items-center gap-2 rounded-xl bg-brand-600 px-7 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-brand-700">
-                  Continue with Google
-                </button>
-              </form>
-            </div>
-          )}
-        </div>
       </section>
 
       {/* ── FAQ ─────────────────────────────────────────────────────── */}

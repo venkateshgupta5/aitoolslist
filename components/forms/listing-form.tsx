@@ -52,7 +52,17 @@ function Field({
   );
 }
 
-export function ListingForm({ categories }: { categories: Category[] }) {
+export function ListingForm({
+  categories,
+  defaultName = "",
+  defaultEmail = "",
+  price = "$199",
+}: {
+  categories: Category[];
+  defaultName?: string;
+  defaultEmail?: string;
+  price?: string;
+}) {
   const [state, setState] = useState<
     "idle" | "submitting" | "checkout" | "error"
   >("idle");
@@ -152,14 +162,20 @@ export function ListingForm({ categories }: { categories: Category[] }) {
   }
 
   return (
-    <form onSubmit={onSubmit} onFocusCapture={onFirstInteraction} noValidate className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-2">
-        <Field id="companyName" label="Company name" required error={errors.companyName}>
-          <input id="companyName" name="companyName" required className={inputClass("companyName")} placeholder="Acme Inc." aria-invalid={!!errors.companyName} />
-        </Field>
-        <Field id="productName" label="Product name" required error={errors.productName}>
-          <input id="productName" name="productName" required className={inputClass("productName")} placeholder="Acme AI" aria-invalid={!!errors.productName} />
-        </Field>
+    <form onSubmit={onSubmit} onFocusCapture={onFirstInteraction} noValidate className="space-y-5">
+      {/* Group 1: the product */}
+      <fieldset className="space-y-4">
+        <legend className="text-xs font-semibold uppercase tracking-wide text-ink-500">
+          Your product
+        </legend>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field id="productName" label="Product name" required error={errors.productName}>
+            <input id="productName" name="productName" required className={inputClass("productName")} placeholder="Acme AI" aria-invalid={!!errors.productName} />
+          </Field>
+          <Field id="companyName" label="Company name" required error={errors.companyName}>
+            <input id="companyName" name="companyName" required className={inputClass("companyName")} placeholder="Acme Inc." aria-invalid={!!errors.companyName} />
+          </Field>
+        </div>
         <Field id="websiteUrl" label="Official website URL" required helper="Include https://, e.g. https://acme.ai" error={errors.websiteUrl}>
           <input id="websiteUrl" name="websiteUrl" type="url" inputMode="url" required className={inputClass("websiteUrl")} placeholder="https://acme.ai" aria-invalid={!!errors.websiteUrl} />
         </Field>
@@ -171,16 +187,25 @@ export function ListingForm({ categories }: { categories: Category[] }) {
             ))}
           </select>
         </Field>
-        <Field id="contactName" label="Contact name" required error={errors.contactName}>
-          <input id="contactName" name="contactName" required className={inputClass("contactName")} placeholder="Jane Doe" aria-invalid={!!errors.contactName} />
+        <Field id="description" label="Short product description" required helper="One or two sentences on what it does and who it's for. e.g. “An AI agent that drafts and sends personalized sales outreach for B2B teams.”" error={errors.description}>
+          <textarea id="description" name="description" rows={3} required className={inputClass("description")} placeholder="What does your product do, and for whom?" aria-invalid={!!errors.description} />
         </Field>
-        <Field id="email" label="Work email" required helper="The email associated with your order." error={errors.email}>
-          <input id="email" name="email" type="email" inputMode="email" required className={inputClass("email")} placeholder="jane@acme.ai" aria-invalid={!!errors.email} />
-        </Field>
-      </div>
-      <Field id="description" label="Short product description" required helper="One or two sentences on what it does and who it's for. e.g. “An AI agent that drafts and sends personalized sales outreach for B2B teams.”" error={errors.description}>
-        <textarea id="description" name="description" rows={3} required className={inputClass("description")} placeholder="What does your product do, and for whom?" aria-invalid={!!errors.description} />
-      </Field>
+      </fieldset>
+
+      {/* Group 2: who we reply to (prefilled from your account) */}
+      <fieldset className="space-y-4">
+        <legend className="text-xs font-semibold uppercase tracking-wide text-ink-500">
+          Where we reply
+        </legend>
+        <div className="grid gap-4 sm:grid-cols-2">
+          <Field id="contactName" label="Contact name" required error={errors.contactName}>
+            <input id="contactName" name="contactName" required defaultValue={defaultName} className={inputClass("contactName")} placeholder="Jane Doe" aria-invalid={!!errors.contactName} />
+          </Field>
+          <Field id="email" label="Work email" required helper="Prefilled from your account; the email for your order." error={errors.email}>
+            <input id="email" name="email" type="email" inputMode="email" required defaultValue={defaultEmail} className={inputClass("email")} placeholder="jane@acme.ai" aria-invalid={!!errors.email} />
+          </Field>
+        </div>
+      </fieldset>
 
       {state === "error" && serverError && (
         <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 ring-1 ring-inset ring-red-600/20" role="alert">
@@ -191,13 +216,16 @@ export function ListingForm({ categories }: { categories: Category[] }) {
       <button
         type="submit"
         disabled={state === "submitting"}
-        className="w-full rounded-lg bg-ink-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-ink-800 focus:outline-none focus:ring-2 focus:ring-ink-900/30 focus:ring-offset-2 disabled:opacity-60"
+        className="w-full rounded-xl bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-600/20 transition-colors hover:bg-brand-700 focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:ring-offset-2 disabled:opacity-60"
       >
-        {state === "submitting" ? "Submitting…" : "Continue to payment · $199"}
+        {state === "submitting" ? "Submitting…" : `Continue to secure checkout · ${price}`}
       </button>
-      <p className="text-center text-xs text-ink-500">
-        No charge now. You only pay the one-time $199 after your product is
-        approved. Payment does not guarantee rankings, traffic or leads.
+      <p className="flex items-center justify-center gap-1.5 text-center text-xs text-ink-500">
+        <svg className="h-3.5 w-3.5 shrink-0 text-ink-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
+          <rect x="3" y="11" width="18" height="11" rx="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+        One-time {price}, paid via secure checkout. Full refund if we can&apos;t approve it.
       </p>
     </form>
   );
